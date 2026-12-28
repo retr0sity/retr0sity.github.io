@@ -14,20 +14,21 @@
   function attach(img) {
     let scene = null;
 
-    // The photo as it is on the page now: cropped and with its round corners
+    // Everything is measured in the pixels of the screen, so that loose pieces are as sharp as the photo.
+    // The photo itself is never replaced: a hole is painted where a piece is missing.
     function build() {
-      const width = img.clientWidth, height = img.clientHeight;
-      if (!img.complete || !img.naturalWidth || !width || !height) return null;
-      const density = Math.min(window.devicePixelRatio || 1, 2);
+      const box = img.getBoundingClientRect(), density = window.devicePixelRatio || 1;
+      const width = Math.round(box.right * density) - Math.round(box.left * density);
+      const height = Math.round(box.bottom * density) - Math.round(box.top * density);
+      if (!img.complete || !img.naturalWidth || width < 1 || height < 1) return null;
       const canvas = document.createElement('canvas'), photo = document.createElement('canvas');
-      for (const c of [canvas, photo]) { c.width = Math.round(width * density); c.height = Math.round(height * density); }
+      for (const c of [canvas, photo]) { c.width = width; c.height = height; }
 
       const style = getComputedStyle(img);
       const radius = style.borderTopLeftRadius.endsWith('%')
         ? parseFloat(style.borderTopLeftRadius) / 100 * Math.min(width, height)
-        : parseFloat(style.borderTopLeftRadius) || 0;
+        : (parseFloat(style.borderTopLeftRadius) || 0) * density;
       const paint = photo.getContext('2d');
-      paint.scale(density, density);
       paint.beginPath();
       paint.roundRect(0, 0, width, height, radius);
       paint.clip();
@@ -37,16 +38,26 @@
       paint.imageSmoothingQuality = 'high';
       paint.drawImage(img, (width - w) / 2, (height - h) / 2, w, h);
 
-      const columns = Math.ceil(width / PIECE), count = columns * Math.ceil(height / PIECE);
+      // What shows through the holes: the background of the page
+      let behind = img.parentElement, color = 'rgba(0, 0, 0, 0)';
+      while (behind && /^(transparent|rgba\(.*, 0\))$/.test(color)) {
+        color = getComputedStyle(behind).backgroundColor;
+        behind = behind.parentElement;
+      }
+
+      const piece = Math.max(1, Math.round(PIECE * density));
+      const columns = Math.ceil(width / piece), count = columns * Math.ceil(height / piece);
       const [x, y, vx, vy, loose] = Array.from({ length: 5 }, () => new Float32Array(count));
 
       // The canvas lies on top of the photo, but lets the mouse through to it
-      if (getComputedStyle(img.parentElement).position === 'static') img.parentElement.style.position = 'relative';
+      const parent = img.parentElement;
+      if (getComputedStyle(parent).position === 'static') parent.style.position = 'relative';
+      const around = parent.getBoundingClientRect();
       canvas.className = 'photo-effect';
       canvas.setAttribute('aria-hidden', 'true');
-      canvas.style.cssText = `position:absolute;left:${img.offsetLeft + img.clientLeft}px;top:${img.offsetTop + img.clientTop}px;` +
-        `width:${width}px;height:${height}px;max-width:none;margin:0;pointer-events:none`;
-      return { width, height, density, canvas, photo, context: canvas.getContext('2d'), columns, count, x, y, vx, vy, loose, frame: 0, time: 0 };
+      canvas.style.cssText = `position:absolute;left:${box.left - around.left - parent.clientLeft}px;top:${box.top - around.top - parent.clientTop}px;` +
+        `width:${box.width}px;height:${box.height}px;max-width:none;margin:0;border-radius:0;pointer-events:none`;
+      return { width, height, density, piece, color, canvas, photo, context: canvas.getContext('2d'), columns, count, x, y, vx, vy, loose, frame: 0, time: 0 };
     }
 
     // Loosens the pieces around the line from the last place of the mouse to the new one
@@ -54,7 +65,7 @@
       const dx = to.x - from.x, dy = to.y - from.y, length = dx * dx + dy * dy;
       const force = Math.min(1, Math.sqrt(length) / 12);
       for (let i = 0; i < s.count; i++) {
-        const px = (i % s.columns + 0.5) * PIECE, py = (Math.floor(i / s.columns) + 0.5) * PIECE;
+        const px = (i % s.columns + 0.5) * s.piece / s.density, py = (Math.floor(i / s.columns) + 0.5) * s.piece / s.density;
         const along = length ? Math.max(0, Math.min(1, ((px - from.x) * dx + (py - from.y) * dy) / length)) : 1;
         const ax = px - from.x - along * dx, ay = py - from.y - along * dy;
         const distance = Math.hypot(ax, ay);
@@ -72,9 +83,8 @@
       const s = scene, c = s.context;
       const steps = Math.min(4, Math.max(1, Math.round((now - s.time) / STEP)));
       s.time = now;
-      c.setTransform(s.density, 0, 0, s.density, 0, 0);
       c.clearRect(0, 0, s.width, s.height);
-      c.drawImage(s.photo, 0, 0, s.width, s.height);
+      c.fillStyle = s.color;
 
       const moving = [];
       for (let i = 0; i < s.count; i++) {
@@ -91,24 +101,22 @@
           continue;
         }
         moving.push(i);
-        c.clearRect((i % s.columns) * PIECE, Math.floor(i / s.columns) * PIECE, PIECE, PIECE);
+        c.fillRect((i % s.columns) * s.piece, Math.floor(i / s.columns) * s.piece, s.piece, s.piece);
       }
       for (const i of moving) {
-        const left = (i % s.columns) * PIECE, top = Math.floor(i / s.columns) * PIECE;
-        const size = PIECE * (1 - 0.65 * s.loose[i]), gap = (PIECE - size) / 2;
-        c.drawImage(s.photo, left * s.density, top * s.density, PIECE * s.density, PIECE * s.density,
-          left + s.x[i] + gap, top + s.y[i] + gap, size, size);
+        const left = (i % s.columns) * s.piece, top = Math.floor(i / s.columns) * s.piece;
+        const size = s.piece * (1 - 0.65 * s.loose[i]), gap = (s.piece - size) / 2;
+        c.drawImage(s.photo, left, top, s.piece, s.piece,
+          left + s.x[i] * s.density + gap, top + s.y[i] * s.density + gap, size, size);
       }
       if (moving.length) s.frame = requestAnimationFrame(draw);
       else stop();
     }
 
-    // Shows the real photo again
     function stop() {
       if (!scene) return;
       cancelAnimationFrame(scene.frame);
       scene.canvas.remove();
-      img.style.opacity = '';
       scene = null;
     }
 
@@ -124,7 +132,6 @@
         scene = build();
         if (!scene) return;
         img.after(scene.canvas);
-        img.style.opacity = '0';
         scene.time = performance.now();
         scene.frame = requestAnimationFrame(draw);
       }

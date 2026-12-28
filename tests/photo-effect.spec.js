@@ -49,3 +49,32 @@ for (const where of photos) {
     await expect(effect).toHaveCount(0);
   });
 }
+
+// Screens differ in how many pixels they use for one pixel of the page
+for (const deviceScaleFactor of [1, 1.25, 1.5, 2])
+  test.describe(`on a screen at ${deviceScaleFactor * 100}%`, () => {
+    test.use({ deviceScaleFactor });
+
+    for (const where of photos)
+      test(`the photo on ${where.path} is sharp, and looks the same while the effect runs`, async ({ page, isMobile }) => {
+        test.skip(isMobile, 'needs a mouse');
+        const { img, at, effect } = await open(page, where);
+
+        const enough = await img.evaluate(async (e) => {
+          const file = await createImageBitmap(await (await fetch(e.currentSrc)).blob());
+          return file.width / (e.clientWidth * devicePixelRatio);
+        });
+        expect(enough).toBeGreaterThan(0.95);
+        expect(enough).toBeLessThan(1.3);
+
+        // The lower left of the photo, while the mouse moves at the upper right
+        const [x, y] = at(0.2, 0.6);
+        const clip = { x: Math.round(x), y: Math.round(y), width: 60, height: 60 };
+        const before = await page.screenshot({ clip });
+        await page.mouse.move(...at(0.85, 0.2));
+        await page.mouse.move(...at(0.8, 0.25), { steps: 4 });
+        await expect(effect).toHaveCount(1);
+        expect((await page.screenshot({ clip })).equals(before)).toBe(true);
+        expect(await effect.count()).toBe(1);
+      });
+  });

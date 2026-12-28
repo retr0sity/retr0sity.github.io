@@ -5,7 +5,7 @@ aliases: ["/games/"]
 
 <div style="margin: -2rem 0 2rem 0;">
   <div style="height: 300px; overflow: hidden; border-radius: 0 0 12px 12px;">
-    <img src="/images/games-hero.jpg" alt="Person wearing headphones working at a computer" style="width: 100%; height: 100%; object-fit: cover; object-position: center;">
+    {{< hero src="images/games-hero.jpg" alt="Person wearing headphones working at a computer" >}}
   </div>
   <p style="text-align: right; font-size: 0.75rem; color: #888; margin: 0.5rem 1rem 0 0; font-style: italic;">
     Photo by <a href="https://www.vecteezy.com/members/kbolbik149668" target="_blank" style="color: #888; text-decoration: none;">Kiryl Balbatunou</a> on <a href="https://www.vecteezy.com/photo/71601763-a-person-wearing-headphones-and-sitting-at-a-computer" target="_blank" style="color: #888; text-decoration: none;">Vecteezy</a>
