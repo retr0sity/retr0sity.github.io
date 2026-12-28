@@ -25,6 +25,13 @@ Arch Linux as my daily driver, virtual machines with KVM/QEMU, and a Debian home
 
 ---
 
+## 🎉 Manjo
+Manjo is a Danish party game for iPhone and Android, made in Unity: gather your friends, put the phones in the middle and play. I work on the app and its releases, from the iOS and Android versions to automated builds and the check that tells players when they need to update.
+
+Get it on the [App Store](https://apps.apple.com/dk/app/manjo/id6575389192) or [Google Play](https://play.google.com/store/apps/details?id=com.vectraplay.manjo).
+
+---
+
 ## 🛠️ What I'm Learning
 - **Web Application Security** - Finding and understanding common vulnerabilities
 - **Reverse Engineering** - Reading and analysing compiled programs
