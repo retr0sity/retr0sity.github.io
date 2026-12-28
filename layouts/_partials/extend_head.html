@@ -1,0 +1,11 @@
+{{- $display := resources.Get "fonts/familjen-grotesk.woff2" | fingerprint -}}
+{{- $text := resources.Get "fonts/figtree.woff2" | fingerprint -}}
+<link rel="preload" href="{{ $display.RelPermalink }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ $text.RelPermalink }}" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Familjen Grotesk";src:url("{{ $display.RelPermalink }}") format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Figtree";src:url("{{ $text.RelPermalink }}") format("woff2");font-weight:300 900;font-display:swap}
+{{- if .IsHome }}
+@font-face{font-family:"Inter";src:url("{{ (resources.Get "fonts/inter-digits.woff2" | fingerprint).RelPermalink }}") format("woff2");font-weight:400 700;font-display:swap}
+{{- end }}
+</style>

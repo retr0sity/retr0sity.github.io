@@ -1,0 +1,74 @@
+{{- define "main" }}
+<div class="wide">
+
+<section class="focus-intro">
+  <div>
+    <h1>{{ .Title }}</h1>
+    <p class="lead">Build it, take it apart, keep it running. Each one makes me better at the others.</p>
+    <p>I want to understand how software fails, and how to make systems that hold up. That is what my MSc at DTU is about, and most of what I do beside it.</p>
+  </div>
+  <figure>
+    {{ partial "photo.html" (dict
+      "src" "images/games-hero.jpg" "alt" "Someone with headphones in front of two screens, seen from behind"
+      "widths" (slice 340 400 520 650 780 1040 1300) "ratio" 0.75
+      "sizes" "(min-width: 860px) 520px, calc(100vw - 48px)" "format" "jpg q90" "attributes" dict) }}
+    <figcaption>Photo by <a href="https://www.vecteezy.com/members/kbolbik149668">Kiryl Balbatunou</a> on <a href="https://www.vecteezy.com/photo/71601763-a-person-wearing-headphones-and-sitting-at-a-computer">Vecteezy</a></figcaption>
+  </figure>
+</section>
+
+<section>
+<ol class="steps">
+  <li id="build"><div class="step">
+    <div>
+      <h2>Build it</h2>
+      <p>Games are where I started, and Unity is still what I build with most. Making something that other people use teaches me where things go wrong.</p>
+    </div>
+    <ul class="rows">
+      <li id="manjo"><div><b>Manjo</b> <span>A Danish party game for iPhone and Android. I'm its technical co-founder and lead the development, from new features to releases. Get it on the <a href="https://apps.apple.com/dk/app/manjo/id6575389192">App Store</a> or <a href="https://play.google.com/store/apps/details?id=com.vectraplay.manjo">Google Play</a>.</span></div></li>
+      <li><a href="https://retr0sity.github.io/speak2sheet/"><b>Speak2Sheet</b> <span>Fills in exam grades by voice, in Greek and English. It began as my bachelor thesis.</span></a></li>
+      <li><a href="https://svelto-hotza.itch.io/a-feathers-weight-demo"><b>A Feather's Weight</b> <span>A hand-drawn game with a demo you can play in the browser.</span></a></li>
+    </ul>
+  </div></li>
+
+  <li id="security"><div class="step">
+    <div>
+      <h2>Take it apart</h2>
+      <p>Once you have built a few things, you start to wonder how they break. That led me to cybersecurity: reverse engineering, web security and Capture the Flag competitions.</p>
+      <p>I use Ghidra, IDA Free, Wireshark, Nmap and Hydra.</p>
+    </div>
+    <ul class="rows">
+      <li><div><b>Danish regional CTF</b> <span>Took part in 2026.</span></div></li>
+      <li><a href="https://github.com/retr0sity/malloc-debug"><b>malloc-debug</b> <span>Hooks into a running Windows program and finds the memory it never frees.</span></a></li>
+      <li><a href="https://github.com/retr0sity/mini_wget_c"><b>mini_wget_c</b> <span>HTTP downloads with nothing but sockets, to see what a library hides.</span></a></li>
+    </ul>
+  </div></li>
+
+  <li id="homelab"><div class="step">
+    <div>
+      <h2>Keep it running</h2>
+      <p>To defend a system you have to know what it is like to run one. So I run my own, and fix it when it breaks.</p>
+    </div>
+    <ul class="rows">
+      <li><div><b>Homelab</b> <span>A Debian server with Docker, self-hosted services and a local language model, and virtual machines with KVM/QEMU.</span></div></li>
+      <li><a href="https://github.com/retr0sity/retr0sity_dots"><b>retr0sity_dots</b> <span>Arch Linux is my daily driver. This is my desktop, ready to install.</span></a></li>
+    </ul>
+  </div></li>
+
+  <li id="next"><div class="step">
+    <div>
+      <h2>Learn what's next</h2>
+      <p>What I'm working on now, in my courses and on my own. It all ends up in the next thing I build.</p>
+      <p class="actions"><a class="button" href="/projects/">See all projects</a></p>
+    </div>
+    <ul class="rows">
+      <li><div><b>Reverse engineering</b> <span>Reading and analysing compiled programs.</span></div></li>
+      <li><div><b>Web application security</b> <span>Finding and understanding common vulnerabilities.</span></div></li>
+      <li><div><b>Cryptography and exploitation</b> <span>Through CTF challenges.</span></div></li>
+      <li><div><b>Networking and distributed systems</b> <span>How systems communicate, and where they break.</span></div></li>
+    </ul>
+  </div></li>
+</ol>
+</section>
+
+</div>
+{{- end }}

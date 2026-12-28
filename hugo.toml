@@ -4,25 +4,13 @@ title = 'Ioannis Karkalas'
 theme = 'PaperMod'
 
 [params]
-  description = "This webpage illustrates my projects, skills and my newfound passion for game development"
+  description = "Ioannis Karkalas, MSc student in Computer Science and Engineering at DTU, specializing in cybersecurity. I build software and games, and take programs apart."
+  images = ["/share.jpg"]
   ShowShareButtons = false
   ShowReadingTime = false
   ShowPostNavLinks = false
   ShowBreadCrumbs = true
   ShowCodeCopyButtons = true
-  
-  [params.profileMode]
-    enabled = true
-    title = "Hello there! Welcome to my website 👋"
-    subtitle = "This page illustrates my projects, skills and newfound passion for Cybersecurity."
-    imageUrl = "/profile.png"
-    imageWidth = 400
-    imageHeight = 400
-    imageTitle = "my profile picture"
-  
-  [[params.profileMode.buttons]]
-  name = "Check out my CV!"
-  url = "https://retr0sity.github.io/cv/"
   
   [[params.socialIcons]]
     name = "github"
@@ -42,19 +30,24 @@ theme = 'PaperMod'
 
 [menu]
   [[menu.main]]
-    name = "About"
-    url = "/about/"
-    weight = 1
-  
-  [[menu.main]]
     name = "Projects"
     url = "/projects/"
+    weight = 1
+
+  [[menu.main]]
+    name = "About"
+    url = "/about/"
     weight = 2
 
   [[menu.main]]
     name = "My focus"
     url = "/focus/"
     weight = 3
+
+  [[menu.main]]
+    name = "CV"
+    url = "https://retr0sity.github.io/cv/"
+    weight = 4
 
 [markup.goldmark.renderer]
   unsafe = true

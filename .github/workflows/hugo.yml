@@ -80,11 +80,11 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
-          saved=$(git log -1 --format=%ct -- static/projects.json)
+          saved=$(git log -1 --format=%ct -- data/projects.json)
           if [ $(( $(date +%s) - saved )) -lt $(( 30 * 24 * 3600 )) ]; then echo "The saved list is recent enough"; exit 0; fi
           node ci/update-projects.js
-          if git diff --quiet -- static/projects.json; then echo "Nothing has changed"; exit 0; fi
+          if git diff --quiet -- data/projects.json; then echo "Nothing has changed"; exit 0; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'Update the saved project list' -- static/projects.json
+          git commit -m 'Update the saved project list' -- data/projects.json
           git push

@@ -1,0 +1,22 @@
+{{- /* Drawn over the screenshot of Speak2Sheet, in the pixels of that screenshot: what changes while someone speaks.
+       Hidden until project-effects.js plays it */ -}}
+{{- $rows := slice
+  (dict "row" 3 "id" "3121114" "name" "Sophia Miller" "semester" "3" "grade" "8")
+  (dict "row" 6 "id" "3121135" "name" "Noah Williams" "semester" "6" "grade" "9.5")
+  (dict "row" 7 "id" "3121142" "name" "Freja Nielsen" "semester" "7" "grade" "7") -}}
+<svg class="demo-screen" viewBox="0 0 1920 1080" aria-hidden="true">
+  {{- range $rows }}
+  {{- $top := add 164 (mul 54 (sub .row 1)) }}
+  <g class="demo-row{{ if eq .row 3 }} now{{ end }}" data-row="{{ .row }}" data-name="{{ .name }}" transform="translate(0 {{ $top }})">
+    <rect class="plain" x="40" width="1120" height="53"/><rect class="cell" x="1160" width="257" height="53"/>
+    <rect class="chosen" x="40" width="1377" height="53"/>
+    <text class="faint" x="56" y="34">{{ .row }}</text><text x="132" y="34">{{ .id }}</text><text x="432" y="34">{{ .name }}</text><text x="897" y="34">{{ .semester }}</text>
+    <text class="grade" x="1178" y="34">{{ .grade }}</text>
+    <rect class="scroll" x="1404" width="8" height="54"/>
+  </g>
+  {{- end }}
+  <rect class="head" x="312" y="54" width="200" height="26"/><text class="count" x="318" y="72">4 of 18 graded</text>
+  <rect class="panel" x="1470" y="180" width="388" height="56"/><text class="student" x="1664" y="219">Sophia Miller</text>
+  <circle class="ring" cx="1664" cy="418" r="90"/>
+</svg>
+<div class="said" aria-hidden="true"><span class="wave">{{ range seq 9 }}<i></i>{{ end }}</span><span class="words"></span></div>
