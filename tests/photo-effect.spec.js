@@ -1,11 +1,11 @@
 const { test, expect } = require('@playwright/test');
 const { fakeInternet } = require('./helpers');
 
-const photos = [
-  { name: 'portrait', path: '/', photo: '.portrait img' },
+const portrait = { name: 'portrait', path: '/', photo: '.portrait img' };
+const pictures = [
+  portrait,
   { name: 'Speak2Sheet', path: '/', photo: '.screens img.only-light' },
-  { name: "A Feather's Weight", path: '/', photo: '.game img[src*=feathers]' },
-  { name: 'Manjo', path: '/', photo: '.game img[src*=manjo]' },
+  { name: "A Feather's Weight", path: '/', photo: '.opening img' },
   { name: 'About', path: '/about/', photo: '.post-content img' },
   { name: 'My focus', path: '/focus/', photo: '.focus-intro img' },
 ];
@@ -22,7 +22,7 @@ async function open(page, { path, photo }) {
   return { img, at, effect: page.locator('canvas.photo-effect') };
 }
 
-for (const where of photos) {
+for (const where of [portrait]) {
   test(`the photo ${where.name} falls apart under the mouse and comes back`, async ({ page, isMobile }) => {
     test.skip(isMobile, 'needs a mouse');
     const { img, at, effect } = await open(page, where);
@@ -60,11 +60,10 @@ for (const deviceScaleFactor of [1, 1.25, 1.5, 2])
   test.describe(`on a screen at ${deviceScaleFactor * 100}%`, () => {
     test.use({ deviceScaleFactor });
 
-    for (const where of photos)
-      test(`the photo ${where.name} is sharp, and looks the same while the effect runs`, async ({ page, isMobile }) => {
-        test.skip(isMobile, 'needs a mouse');
-        const { img, at, effect } = await open(page, where);
-
+    for (const where of pictures)
+      test(`the picture ${where.name} is sharp`, async ({ page, isMobile }) => {
+        test.skip(isMobile, 'measured on a computer');
+        const { img } = await open(page, where);
         const enough = await img.evaluate(async (e) => {
           const file = await createImageBitmap(await (await fetch(e.currentSrc)).blob());
           return file.width / (e.clientWidth * devicePixelRatio);
@@ -72,6 +71,12 @@ for (const deviceScaleFactor of [1, 1.25, 1.5, 2])
         // The original of the portrait is 768 pixels wide, too few for the finest screens
         expect(enough).toBeGreaterThan(where.name === 'portrait' ? 0.7 : 0.95);
         expect(enough).toBeLessThan(1.3);
+      });
+
+    for (const where of [portrait])
+      test(`the photo ${where.name} looks the same elsewhere while the effect runs`, async ({ page, isMobile }) => {
+        test.skip(isMobile, 'needs a mouse');
+        const { at, effect } = await open(page, where);
 
         // The lower left of the photo, while the mouse moves at the upper right
         const [x, y] = at(0.2, 0.6);
@@ -97,7 +102,7 @@ test('the portrait comes together on the first visit only', async ({ page }) => 
 });
 
 test('the button takes the portrait apart', async ({ page }) => {
-  const { effect } = await open(page, photos[0]);
+  const { effect } = await open(page, portrait);
   await page.getByRole('button', { name: 'Take it apart' }).click();
   await expect(effect).toHaveCount(1);
   await expect(effect).toHaveCount(0);

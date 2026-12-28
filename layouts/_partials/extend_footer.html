@@ -1,2 +1,6 @@
-{{- $script := resources.Get "js/photo-effect.js" | minify | fingerprint }}
+{{- if .IsHome }}
+{{- range slice "js/photo-effect.js" "js/project-effects.js" }}
+{{- $script := resources.Get . | minify | fingerprint }}
 <script defer src="{{ $script.RelPermalink }}" integrity="{{ $script.Data.Integrity }}"></script>
+{{- end }}
+{{- end }}
