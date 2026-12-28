@@ -1,14 +1,14 @@
-// Invented repositories, so the tests need no network and never meet GitHub's rate limit
+// Invented repositories, so the tests do not change with the real ones
 const repo = (i) => ({
   name: `project-${String(i).padStart(2, '0')}`,
   description: 'An invented project',
-  fork: false,
   topics: ['demo'],
   homepage: null,
   has_pages: false,
   stargazers_count: i,
   updated_at: `2026-01-${String((i % 28) + 1).padStart(2, '0')}T12:00:00Z`,
   html_url: `https://github.com/retr0sity/project-${i}`,
+  languages: i % 10 === 0 ? { C: 100 } : { Python: 100 },
 });
 
 // Stands in for the Tailwind CDN: only the classes that decide how tall the page is
@@ -26,24 +26,13 @@ const tailwind = `
   document.head.append(style);
 `;
 
-// Every tenth project is in C, the rest in Python. Anything else from outside the site is blocked.
+// Every tenth project is in C, the rest in Python. Everything outside the site is blocked.
 async function fakeInternet(page, { repos = 30 } = {}) {
-  await page.route((url) => url.hostname !== 'localhost', (route) => {
-    const url = new URL(route.request().url());
-    if (url.hostname === 'cdn.tailwindcss.com')
-      return route.fulfill({ contentType: 'text/javascript', body: tailwind });
-    if (url.hostname !== 'api.github.com') return route.abort();
-
-    const headers = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*' };
-    if (route.request().method() === 'OPTIONS') return route.fulfill({ status: 204, headers });
-    if (url.pathname === '/users/retr0sity/repos')
-      return route.fulfill({
-        headers,
-        json: [...Array.from({ length: repos }, (_, i) => repo(i)), { ...repo(99), name: 'a-fork', fork: true }],
-      });
-    const number = Number(url.pathname.match(/project-(\d+)\/languages$/)?.[1]);
-    return route.fulfill({ headers, json: number % 10 === 0 ? { C: 100 } : { Python: 100 } });
-  });
+  await page.route((url) => url.hostname !== 'localhost', (route) =>
+    new URL(route.request().url()).hostname === 'cdn.tailwindcss.com'
+      ? route.fulfill({ contentType: 'text/javascript', body: tailwind })
+      : route.abort());
+  await page.route('**/projects.json', (route) => route.fulfill({ json: Array.from({ length: repos }, (_, i) => repo(i)) }));
 }
 
 module.exports = { fakeInternet };

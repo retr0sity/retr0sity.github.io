@@ -4,6 +4,11 @@ on:
   push:
     branches:
       - main
+  # Every morning, for a fresh project list: 04:17 UTC is 05:17 in Denmark, and 06:17 in summer
+  schedule:
+    - cron: '17 4 * * *'
+  # The "Run workflow" button
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -24,10 +29,19 @@ jobs:
           submodules: recursive
           fetch-depth: 0
 
+      # If GitHub does not answer, a change to the website still goes out, with the list saved in the
+      # repository. The daily run stops instead, so that the website keeps its newer list.
+      - name: Collect the project list
+        run: node ci/update-projects.js
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        continue-on-error: ${{ github.event_name == 'push' }}
+
+      # The same version as in package.json, which the tests use
       - name: Setup Hugo
         uses: peaceiris/actions-hugo@v3
         with:
-          hugo-version: 'latest'
+          hugo-version: '0.170.0'
           extended: true
 
       - name: Build
@@ -48,3 +62,29 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+  # Once a month the list is also saved in the repository, for the case above and for working offline
+  save-list:
+    name: Save the project list
+    if: github.event_name != 'push' && github.ref == 'refs/heads/main'
+    needs: deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Save the list if the saved one is a month old
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          saved=$(git log -1 --format=%ct -- static/projects.json)
+          if [ $(( $(date +%s) - saved )) -lt $(( 30 * 24 * 3600 )) ]; then echo "The saved list is recent enough"; exit 0; fi
+          node ci/update-projects.js
+          if git diff --quiet -- static/projects.json; then echo "Nothing has changed"; exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Update the saved project list' -- static/projects.json
+          git push
