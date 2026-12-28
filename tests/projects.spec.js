@@ -42,7 +42,7 @@ test('a card with a demo lights up and opens the demo, others do not', async ({ 
   test.skip(isMobile, 'needs a mouse');
   const look = (card) => card.evaluate((e) => getComputedStyle(e).borderTopColor + getComputedStyle(e).backgroundColor);
   const withDemo = page.locator('.project-card', { hasText: 'speak2sheet' }).first();
-  const without = page.locator('.project-card', { hasText: 'malloc-debug' }).first();
+  const without = page.locator('.project-card', { hasText: 'mini_wget_c' }).first();
   for (const [card, changes] of [[withDemo, true], [without, false]]) {
     await page.mouse.move(0, 0);
     await page.waitForTimeout(300);
