@@ -7,11 +7,13 @@
     "has_pages": false,
     "topics": [],
     "stargazers_count": 0,
-    "pushed_at": "2026-05-24T17:03:44Z",
+    "pushed_at": "2026-12-28T21:28:22Z",
     "release": null,
     "languages": {
-      "Python": 1684,
-      "Makefile": 475
+      "Python": 3774,
+      "JavaScript": 3249,
+      "Makefile": 475,
+      "Shell": 352
     }
   },
   {
@@ -30,12 +32,13 @@
       "simulation"
     ],
     "stargazers_count": 3,
-    "pushed_at": "2025-11-14T15:58:51Z",
+    "pushed_at": "2026-12-28T21:54:39Z",
     "release": null,
     "languages": {
-      "HTML": 22723,
-      "JavaScript": 13985,
-      "Python": 5127
+      "HTML": 22838,
+      "JavaScript": 20592,
+      "Python": 8670,
+      "PowerShell": 711
     }
   },
   {
@@ -43,14 +46,16 @@
     "description": "Brainfuck CPU implemented in ActSim — maps BF's 8 commands to 3-bit hardware instructions, featuring a custom IM/CPU architecture with conditional branching and I/O channel support.",
     "html_url": "https://github.com/retr0sity/brainf.ck-cpu",
     "homepage": "",
-    "has_pages": false,
+    "has_pages": true,
     "topics": [],
     "stargazers_count": 0,
-    "pushed_at": "2026-04-06T11:07:19Z",
+    "pushed_at": "2026-12-28T22:49:50Z",
     "release": null,
     "languages": {
+      "JavaScript": 3249,
+      "Python": 2536,
       "C": 827,
-      "Shell": 410
+      "Shell": 762
     }
   },
   {
@@ -71,11 +76,13 @@
       "vigenere-cipher"
     ],
     "stargazers_count": 4,
-    "pushed_at": "2025-11-17T21:46:35Z",
+    "pushed_at": "2026-12-28T21:54:39Z",
     "release": null,
     "languages": {
-      "HTML": 35665,
-      "Python": 14404
+      "HTML": 36380,
+      "Python": 17131,
+      "JavaScript": 6841,
+      "PowerShell": 711
     }
   },
   {
@@ -92,10 +99,12 @@
       "simulation"
     ],
     "stargazers_count": 0,
-    "pushed_at": "2025-11-28T09:31:42Z",
+    "pushed_at": "2026-12-28T22:10:06Z",
     "release": null,
     "languages": {
-      "NetLogo": 34961
+      "NetLogo": 35136,
+      "JavaScript": 5118,
+      "PowerShell": 431
     }
   },
   {
@@ -118,13 +127,13 @@
       "slim-framework"
     ],
     "stargazers_count": 6,
-    "pushed_at": "2025-11-21T17:19:50Z",
+    "pushed_at": "2026-12-28T22:00:20Z",
     "release": null,
     "languages": {
       "HTML": 65163,
+      "JavaScript": 25883,
       "PHP": 16446,
-      "JavaScript": 1615,
-      "Shell": 53
+      "Shell": 1897
     }
   },
   {
@@ -132,13 +141,15 @@
     "description": "A Windows PE Import Address Table (IAT) hooking-based allocation debugger.",
     "html_url": "https://github.com/retr0sity/malloc-debug",
     "homepage": null,
-    "has_pages": false,
+    "has_pages": true,
     "topics": [],
     "stargazers_count": 0,
-    "pushed_at": "2026-11-24T21:20:37Z",
+    "pushed_at": "2026-12-28T22:33:05Z",
     "release": null,
     "languages": {
-      "C": 24593
+      "C": 24593,
+      "JavaScript": 5879,
+      "PowerShell": 432
     }
   },
   {
@@ -158,13 +169,14 @@
       "website"
     ],
     "stargazers_count": 0,
-    "pushed_at": "2025-11-28T10:03:40Z",
+    "pushed_at": "2026-12-28T21:54:39Z",
     "release": null,
     "languages": {
       "HTML": 38499,
+      "JavaScript": 33685,
       "EJS": 29379,
-      "JavaScript": 28014,
-      "CSS": 2928
+      "CSS": 2928,
+      "PowerShell": 434
     }
   },
   {
@@ -175,10 +187,12 @@
     "has_pages": false,
     "topics": [],
     "stargazers_count": 0,
-    "pushed_at": "2026-03-19T11:56:52Z",
+    "pushed_at": "2026-12-28T21:28:22Z",
     "release": null,
     "languages": {
-      "Python": 6374
+      "Python": 8117,
+      "JavaScript": 3249,
+      "PowerShell": 846
     }
   },
   {
@@ -189,11 +203,14 @@
     "has_pages": false,
     "topics": [],
     "stargazers_count": 0,
-    "pushed_at": "2026-11-11T19:53:36Z",
+    "pushed_at": "2026-12-28T21:28:22Z",
     "release": null,
     "languages": {
-      "C": 15507,
-      "Makefile": 278
+      "C": 17485,
+      "Python": 4703,
+      "JavaScript": 3249,
+      "Makefile": 844,
+      "Shell": 359
     }
   },
   {
@@ -204,13 +221,15 @@
     "has_pages": false,
     "topics": [],
     "stargazers_count": 0,
-    "pushed_at": "2026-05-10T21:13:24Z",
+    "pushed_at": "2026-12-28T21:46:41Z",
     "release": null,
     "languages": {
-      "C#": 604774,
+      "C#": 562294,
       "ShaderLab": 99103,
       "HLSL": 19973,
-      "HTML": 15712
+      "HTML": 15712,
+      "JavaScript": 5975,
+      "PowerShell": 520
     }
   },
   {
@@ -226,11 +245,12 @@
       "window-manager"
     ],
     "stargazers_count": 1,
-    "pushed_at": "2026-09-24T22:30:48Z",
+    "pushed_at": "2026-12-28T22:28:20Z",
     "release": null,
     "languages": {
-      "Shell": 29779,
-      "CSS": 7556
+      "Shell": 33770,
+      "CSS": 7556,
+      "JavaScript": 6069
     }
   },
   {
