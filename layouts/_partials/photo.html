@@ -1,0 +1,17 @@
+{{- /* A photo from assets/ in several widths, so that browsers get one that fits and hardly have to scale it.
+       src: file, alt: description, widths: in pixels, ratio: height for each pixel of width,
+       sizes: how wide the photo is shown, format: file type and quality, attributes: anything else for the <img> */ -}}
+{{- $photo := resources.Get .src }}
+{{- if not $photo }}{{ errorf "There is no photo assets/%s" .src }}{{ end }}
+{{- $versions := slice }}
+{{- $first := "" }}
+{{- range .widths }}
+  {{- $height := int (math.Round (mul . $.ratio)) }}
+  {{- if and (le . $photo.Width) (le $height $photo.Height) }}
+    {{- $version := $photo.Fill (printf "%dx%d Center Lanczos %s" . $height $.format) }}
+    {{- $versions = $versions | append (printf "%s %dw" $version.RelPermalink .) }}
+    {{- if not $first }}{{ $first = $version }}{{ end }}
+  {{- end }}
+{{- end -}}
+<img src="{{ $first.RelPermalink }}" srcset="{{ delimit $versions ", " }}" sizes="{{ .sizes }}" alt="{{ .alt }}"{{ range $name, $value := .attributes }} {{ printf "%s=%q" $name $value | safeHTMLAttr }}{{ end }}>
+{{- "" -}}
