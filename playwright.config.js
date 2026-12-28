@@ -14,7 +14,7 @@ module.exports = defineConfig({
     { name: 'desktop', use: { ...devices['Desktop Chrome'], launchOptions: { ignoreDefaultArgs: ['--hide-scrollbars'] } } },
     { name: 'phone', use: { ...devices['Pixel 7'] } },
   ],
-  // Builds the site in memory, so the tracked public/ folder is not touched
+  // Builds the site in memory, so the public/ folder is not touched
   webServer: {
     command: `npx hugo server --port ${port} --baseURL ${url} --renderToMemory --disableLiveReload --watch=false --panicOnWarning`,
     url,
