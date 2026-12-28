@@ -43,9 +43,9 @@
       {{- range slice "light" "dark" }}
       {{ partial "photo.html" (dict
         "src" (printf "images/speak2sheet-%s.png" .) "alt" "Speak2Sheet listening for the grade of the selected student"
-        "widths" (slice 480 720 960 1280 1600 1920) "ratio" 0.5625
-        "sizes" "(min-width: 860px) min(55vw, 720px), 100vw" "format" "webp q92"
-        "attributes" (dict "class" (printf "only-%s" .) "loading" "lazy" "data-still" "")) }}
+        "widths" (slice 340 480 644 805 966 1288 1600 1920) "ratio" 0.5625
+        "sizes" "(min-width: 1208px) 644px, (min-width: 860px) calc((100vw - 104px) * 0.5833), calc(100vw - 40px)" "format" "webp q92"
+        "attributes" (dict "class" (printf "only-%s" .) "loading" "lazy")) }}
       {{- end }}
     </div>
   </article>
@@ -54,14 +54,19 @@
     <article class="game">
       {{ partial "photo.html" (dict
         "src" "images/feathers-weight.jpg" "alt" "The hand-drawn title screen of A Feather's Weight"
-        "widths" (slice 420 640 840 1080 1260 1800) "ratio" 0.6949
-        "sizes" "(min-width: 860px) min(50vw, 620px), 100vw" "format" "jpg q88"
+        "widths" (slice 340 420 552 690 828 1104 1400 1656) "ratio" 0.6949
+        "sizes" "(min-width: 1208px) 552px, (min-width: 860px) calc((100vw - 104px) / 2), calc(100vw - 40px)" "format" "jpg q90"
         "attributes" (dict "loading" "lazy")) }}
       <h3>A Feather's Weight</h3>
       <p>A hand-drawn game about being a young adult in Greece, made by a small team. I was one of its three programmers.</p>
       <p class="actions"><a href="https://svelto-hotza.itch.io/a-feathers-weight-demo">Play the demo</a> <a href="https://github.com/retr0sity/projectargos">Code</a></p>
     </article>
-    <article class="manjo">
+    <article class="game">
+      {{ partial "photo.html" (dict
+        "src" "images/manjo.jpg" "alt" "Three of the games in Manjo: pointing at each other, a countdown to answer under pressure, and thumbs up or down"
+        "widths" (slice 340 420 552 690 828 1104 1400 1656) "ratio" 0.6949
+        "sizes" "(min-width: 1208px) 552px, (min-width: 860px) calc((100vw - 104px) / 2), calc(100vw - 40px)" "format" "jpg q90"
+        "attributes" (dict "loading" "lazy")) }}
       <h3>Manjo</h3>
       <p>A Danish party game for iPhone and Android, made in Unity. Gather your friends, put the phones in the middle and play.</p>
       <p>As technical co-founder I lead the development: new features, stability, and the releases for both kinds of phone.</p>

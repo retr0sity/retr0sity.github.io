@@ -2,9 +2,12 @@ const { test, expect } = require('@playwright/test');
 const { fakeInternet } = require('./helpers');
 
 const photos = [
-  { path: '/', photo: '.portrait img' },
-  { path: '/about/', photo: '.post-content img' },
-  { path: '/focus/', photo: '.focus-intro img' },
+  { name: 'portrait', path: '/', photo: '.portrait img' },
+  { name: 'Speak2Sheet', path: '/', photo: '.screens img.only-light' },
+  { name: "A Feather's Weight", path: '/', photo: '.game img[src*=feathers]' },
+  { name: 'Manjo', path: '/', photo: '.game img[src*=manjo]' },
+  { name: 'About', path: '/about/', photo: '.post-content img' },
+  { name: 'My focus', path: '/focus/', photo: '.focus-intro img' },
 ];
 
 async function open(page, { path, photo }) {
@@ -12,7 +15,7 @@ async function open(page, { path, photo }) {
   await page.addInitScript(() => { sessionStorage.assembled = 'yes'; });
   await page.goto(path);
   const img = page.locator(photo).first();
-  await img.evaluate(async (e) => { await e.decode(); await document.fonts.ready; });
+  await img.evaluate(async (e) => { e.scrollIntoView({ block: 'center', behavior: 'instant' }); e.loading = 'eager'; await e.decode(); await document.fonts.ready; });
   await expect(page.locator('canvas.photo-effect')).toHaveCount(0);
   const box = await img.boundingBox();
   const at = (x, y) => [box.x + box.width * x, box.y + box.height * y];
@@ -20,7 +23,7 @@ async function open(page, { path, photo }) {
 }
 
 for (const where of photos) {
-  test(`the photo on ${where.path} falls apart under the mouse and comes back`, async ({ page, isMobile }) => {
+  test(`the photo ${where.name} falls apart under the mouse and comes back`, async ({ page, isMobile }) => {
     test.skip(isMobile, 'needs a mouse');
     const { img, at, effect } = await open(page, where);
     const before = await img.screenshot({ style: '.apart { visibility: hidden }' });
@@ -34,7 +37,7 @@ for (const where of photos) {
     expect((await img.screenshot({ style: '.apart { visibility: hidden }' })).equals(before)).toBe(true);
   });
 
-  test(`the photo on ${where.path} stays whole if someone prefers less motion`, async ({ page, isMobile }) => {
+  test(`the photo ${where.name} stays whole if someone prefers less motion`, async ({ page, isMobile }) => {
     test.skip(isMobile, 'needs a mouse');
     await page.emulateMedia({ reducedMotion: 'reduce' });
     const { at, effect } = await open(page, where);
@@ -43,7 +46,7 @@ for (const where of photos) {
     await expect(effect).toHaveCount(0);
   });
 
-  test(`the photo on ${where.path} stays whole when touched`, async ({ page, isMobile }) => {
+  test(`the photo ${where.name} stays whole when touched`, async ({ page, isMobile }) => {
     test.skip(!isMobile, 'needs a touch screen');
     const { at, effect } = await open(page, where);
     await page.touchscreen.tap(...at(0.3, 0.5));
@@ -58,7 +61,7 @@ for (const deviceScaleFactor of [1, 1.25, 1.5, 2])
     test.use({ deviceScaleFactor });
 
     for (const where of photos)
-      test(`the photo on ${where.path} is sharp, and looks the same while the effect runs`, async ({ page, isMobile }) => {
+      test(`the photo ${where.name} is sharp, and looks the same while the effect runs`, async ({ page, isMobile }) => {
         test.skip(isMobile, 'needs a mouse');
         const { img, at, effect } = await open(page, where);
 
@@ -67,7 +70,7 @@ for (const deviceScaleFactor of [1, 1.25, 1.5, 2])
           return file.width / (e.clientWidth * devicePixelRatio);
         });
         // The original of the portrait is 768 pixels wide, too few for the finest screens
-        expect(enough).toBeGreaterThan(where.path === '/' ? 0.7 : 0.95);
+        expect(enough).toBeGreaterThan(where.name === 'portrait' ? 0.7 : 0.95);
         expect(enough).toBeLessThan(1.3);
 
         // The lower left of the photo, while the mouse moves at the upper right

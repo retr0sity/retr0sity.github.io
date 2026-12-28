@@ -169,5 +169,5 @@
     if (!seen) img.decode().then(() => scatter(true), () => {});
   }
 
-  document.querySelectorAll('.post-content img, .wide img:not([data-still])').forEach(attach);
+  document.querySelectorAll('.post-content img, .wide img').forEach(attach);
 })();
