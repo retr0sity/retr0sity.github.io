@@ -30,8 +30,8 @@
     {{- range $list }}
     {{- $demo := .demo }}{{ $languages := .languages }}
     {{- with .project }}
-    <li class="project-card" data-name="{{ .name }}" data-date="{{ .pushed_at }}" data-stars="{{ .stargazers_count }}" data-language="{{ with $languages }}{{ (index . 0).name }}{{ end }}">
-      <h2>{{ .name }}</h2>
+    <li class="project-card{{ if $demo }} has-demo{{ end }}" data-name="{{ .name }}" data-date="{{ .pushed_at }}" data-stars="{{ .stargazers_count }}" data-language="{{ with $languages }}{{ (index . 0).name }}{{ end }}">
+      <div class="title"><h2>{{ .name }}</h2>{{ if $demo }} <span class="badge">Live demo</span>{{ end }}</div>
       {{- with .description }}<p>{{ . }}</p>{{ end }}
       {{- with $languages }}
       <div class="languages">
@@ -40,7 +40,7 @@
       </div>
       {{- end }}
       <p class="small">Updated {{ time.Format "2 January 2006" .pushed_at }}{{ with .stargazers_count }}, {{ . }} {{ cond (eq . 1) "star" "stars" }}{{ end }}</p>
-      <p class="actions">{{ with $demo }}<a href="{{ . }}">Try it</a> {{ end }}<a href="{{ .html_url }}">Code</a></p>
+      <p class="actions">{{ with $demo }}<a class="demo" href="{{ . }}">Try it</a> {{ end }}<a href="{{ .html_url }}">Code</a></p>
     </li>
     {{- end }}
     {{- end }}
