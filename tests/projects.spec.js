@@ -1,12 +1,20 @@
 const { test, expect } = require('@playwright/test');
 const { fakeInternet } = require('./helpers');
 
-test('lists the repositories, without forks', async ({ page }) => {
+test('lists the repositories, without asking GitHub', async ({ page }) => {
+  const asked = [];
+  page.on('request', (request) => { if (request.url().includes('api.github.com')) asked.push(request.url()); });
   await fakeInternet(page);
   await page.goto('/projects/');
-  const list = page.frameLocator('#projects-iframe');
-  await expect(list.locator('.project-card')).toHaveCount(30);
-  await expect(list.getByText('a-fork')).toHaveCount(0);
+  await expect(page.frameLocator('#projects-iframe').locator('.project-card')).toHaveCount(30);
+  expect(asked).toEqual([]);
+});
+
+test('the list that is saved in the repository can be shown', async ({ page }) => {
+  await fakeInternet(page);
+  await page.unroute('**/projects.json');
+  await page.goto('/projects/');
+  await expect(page.frameLocator('#projects-iframe').locator('.project-card')).toHaveCount(require('../static/projects.json').length);
 });
 
 test('filters by language', async ({ page }) => {
