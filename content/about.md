@@ -1,47 +1,36 @@
 ---
-title: "About Me"
+title: "About me"
 ---
 
-<div style="margin: -2rem 0 2rem 0;">
-  <div style="height: 300px; overflow: hidden; border-radius: 0 0 12px 12px;">
-    {{< hero src="images/about-hero.jpg" alt="Developer workspace with code and creativity" >}}
-  </div>
-  <p style="text-align: right; font-size: 0.75rem; color: #888; margin: 0.5rem 1rem 0 0; font-style: italic;">
-    Photo by <a href="https://www.vecteezy.com/members/teerawatcr594810" target="_blank" style="color: #888; text-decoration: none;">Teerawat Wutthikan</a> on <a href="https://www.vecteezy.com/photo/69691106-traveler-photographing-monks-in-ancient-monastery-amidst-mountains" target="_blank" style="color: #888; text-decoration: none;">Vecteezy</a>
-  </p>
-</div>
+{{< hero src="images/about-hero.jpg" alt="A traveller with a camera above a valley in the mountains" credit="Teerawat Wutthikan" by="https://www.vecteezy.com/members/teerawatcr594810" photo="https://www.vecteezy.com/photo/69691106-traveler-photographing-monks-in-ancient-monastery-amidst-mountains" >}}
 
-## Who I Am
-I'm Ioannis, a Computer Science student with a passion for building things and understanding how they break. My journey spans from software development to game design, and more recently to cybersecurity and homelabbing, where my goal is to combine technical problem solving with curiosity about how systems really work.
+I'm Ioannis, a Computer Science student who likes building things and understanding how they break. I started with games, moved on to applications and tools, and more recently to cybersecurity and homelabbing.
 
-## What I Do
-- **Software Development**: Building desktop and web applications, tools, and thinking of new solutions
-- **Game Development**: Creating interactive experiences (and not only!) using Unity
-- **Cybersecurity**: Playing CTFs, practising web security, and learning how systems get attacked and defended
-- **Homelabbing & Linux**: Running Linux daily, experimenting with virtual machines and self-hosted setups
-- **Problem Solving**: Working on understanding the problem and developing ideas through many perspectives
+I'm doing my MSc in Computer Science and Engineering at the Technical University of Denmark (DTU), specializing in cybersecurity. Before that I studied Digital Systems at the University of Thessaly in Greece, where my bachelor thesis became [Speak2Sheet](https://retr0sity.github.io/speak2sheet/).
 
-## Skills
-**Languages**: Python, C, C++, JavaScript, C#, Java, Kotlin, NetLogo
+## What I do
 
-**Game Development**: Unity
+- **Security:** I play CTFs, practise web security and reverse engineering, and learn how systems are attacked and defended.
+- **Software:** I build desktop and web applications, and small tools in C to see how things work underneath.
+- **Games:** I make games and other interactive applications in Unity.
+- **Linux and homelab:** I run Arch Linux every day, and a Debian server at home with Docker and a locally hosted language model.
 
-**Web Development**: Node.js, HTML/CSS, jQuery, Slim framework
+I also like explaining things. At JOIST Innovation Park in Larissa I taught programming, robotics and game development to school groups and international students.
 
-**Databases**: PHP, Apache, Microsoft Access
+## What I work with
 
-**Business Intelligence**: Power BI
+| | |
+|---|---|
+| **Languages** | C, C++, C#, Python, Java, Kotlin, JavaScript, PHP, SQL, NetLogo |
+| **Security** | Wireshark, Nmap, Ghidra, IDA Free, Hydra |
+| **Systems** | Linux (Arch, Debian), KVM/QEMU, Docker, Git |
+| **Games and web** | Unity, Node.js, HTML and CSS, REST APIs, MySQL |
 
-**Systems & Security**: Linux (Arch, Debian), KVM/QEMU, Docker, Wireshark, Nmap, Ghidra, CTFs
+## Right now
 
-**Tools**: Git, Visual Studio Code
+- Studying for my MSc, with courses in reverse engineering, distributed systems and networking
+- Leading the technical development of [Manjo](/focus/#manjo), a party game for iPhone and Android, as its technical co-founder
+- Developing Speak2Sheet further
+- Building up my homelab
 
-## Currently
-🎮 Working on developing furthermore my Speak2Sheet application.           
-📚 Learning Dockers!           
-🔐 Training on web security and playing CTFs.           
-🏠 Building up a homelab to experiment with.           
-🔨 Studying my Computer Science and Engineering MSc, specializing in cybersecurity.           
-
----
-*Feel free to reach out via [LinkedIn](https://www.linkedin.com/in/ioannis-karkalas/) or check out my work on [GitHub](https://github.com/retr0sity)!*
+Want to know more? [Read my CV](https://retr0sity.github.io/cv/) or [write to me](mailto:ioannis.karkalas.cs@gmail.com).
