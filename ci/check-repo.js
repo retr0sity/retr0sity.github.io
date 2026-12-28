@@ -6,9 +6,6 @@ const files = execFileSync('git', ['ls-files', '-z', '--cached', '--others', '--
   .split('\0').filter((f) => f && fs.existsSync(f) && fs.statSync(f).isFile());
 const problems = [];
 
-// Too heavy, but already on the website. Take a photo off this list once it has been made smaller.
-const knownLarge = new Set(['static/images/about-hero.jpg', 'public/images/about-hero.jpg']);
-
 const secrets = [
   [/-----BEGIN [A-Z ]*PRIVATE KEY-----/, 'a private key'],
   [/\bgh[pousr]_[A-Za-z0-9]{36,}|\bgithub_pat_\w{50,}/, 'a GitHub token'],
@@ -18,7 +15,7 @@ const secrets = [
 
 for (const file of files) {
   const report = (text) => problems.push({ file, text });
-  if (!knownLarge.has(file) && fs.statSync(file).size > 5 * 1024 * 1024) report('is larger than 5 MB, too heavy for a web page');
+  if (fs.statSync(file).size > 5 * 1024 * 1024) report('is larger than 5 MB, too heavy for a web page');
   if (/\.(env|pem|key|keystore|jks|p12)$/i.test(file)) report('looks like a file with secrets');
   if (/\.(png|jpe?g|ico|gif|webp|pdf)$/i.test(file)) continue;
 
