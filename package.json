@@ -1,0 +1,12 @@
+{
+  "name": "retr0sity.github.io",
+  "private": true,
+  "description": "Only for testing the website. The site itself is built with Hugo.",
+  "scripts": {
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "hugo-extended": "0.170.0"
+  }
+}
