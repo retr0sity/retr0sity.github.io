@@ -1,0 +1,2 @@
+{{- $script := resources.Get "js/photo-effect.js" | minify | fingerprint }}
+<script defer src="{{ $script.RelPermalink }}" integrity="{{ $script.Data.Integrity }}"></script>
