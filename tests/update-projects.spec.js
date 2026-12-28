@@ -11,7 +11,7 @@ async function update(info, answer) {
   fs.writeFileSync(target, '"old"');
   const server = http.createServer((request, response) => {
     const body = answer(request.url);
-    response.statusCode = body ? 200 : 500;
+    response.statusCode = body ? (body === 'missing' ? 404 : 200) : 500;
     response.end(JSON.stringify(body ?? {}));
   });
   await new Promise((done) => server.listen(0, '127.0.0.1', done));
@@ -26,12 +26,14 @@ const repos = [
   { name: 'a-fork', fork: true },
   { name: 'secret', private: true },
   { name: 'retr0sity.github.io' },
+  { name: 'cv' },
 ];
 
 test('collects only public projects of my own', async ({}, info) => {
-  const { succeeded, list } = await update(info, (url) => (url.startsWith('/users/') ? repos : { C: 1 }));
+  const { succeeded, list } = await update(info, (url) =>
+    url.startsWith('/users/') ? repos : url.endsWith('/releases/latest') ? 'missing' : { C: 1 });
   expect(succeeded).toBe(true);
-  expect(list).toEqual([{ name: 'game', languages: { C: 1 } }]);
+  expect(list).toEqual([{ name: 'game', release: null, languages: { C: 1 } }]);
 });
 
 for (const [when, answer] of [
