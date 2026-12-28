@@ -4,7 +4,7 @@ const { fakeInternet } = require('./helpers');
 const photos = [
   { path: '/', photo: '.portrait img' },
   { path: '/about/', photo: '.post-content img' },
-  { path: '/focus/', photo: '.post-content img' },
+  { path: '/focus/', photo: '.focus-intro img' },
 ];
 
 async function open(page, { path, photo }) {

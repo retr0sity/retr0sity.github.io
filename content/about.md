@@ -29,7 +29,7 @@ I also like explaining things. At JOIST Innovation Park in Larissa I taught prog
 ## Right now
 
 - Studying for my MSc, with courses in reverse engineering, distributed systems and networking
-- Working on [Manjo](/focus/#manjo), a party game for iPhone and Android
+- Leading the technical development of [Manjo](/focus/#manjo), a party game for iPhone and Android, as its technical co-founder
 - Developing Speak2Sheet further
 - Building up my homelab
 

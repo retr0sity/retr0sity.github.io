@@ -65,7 +65,7 @@ for (const { path } of pages)
       expect(problems).toEqual([]);
     });
 
-for (const path of ['/about/', '/focus/'])
+for (const path of ['/about/'])
   test(`the photo on ${path} lines up with the text`, async ({ page }) => {
     await fakeInternet(page);
     await page.goto(path);
