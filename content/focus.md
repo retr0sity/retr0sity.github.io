@@ -3,7 +3,7 @@ title: "My Focus"
 aliases: ["/games/"]
 ---
 
-<div style="width: 100%; margin: -2rem -2rem 2rem -2rem;">
+<div style="margin: -2rem 0 2rem 0;">
   <div style="height: 300px; overflow: hidden; border-radius: 0 0 12px 12px;">
     <img src="/images/games-hero.jpg" alt="Person wearing headphones working at a computer" style="width: 100%; height: 100%; object-fit: cover; object-position: center;">
   </div>
