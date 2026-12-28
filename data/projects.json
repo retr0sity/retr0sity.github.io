@@ -79,20 +79,6 @@
     }
   },
   {
-    "name": "computer-science-modelling",
-    "description": null,
-    "html_url": "https://github.com/retr0sity/computer-science-modelling",
-    "homepage": null,
-    "has_pages": true,
-    "topics": [],
-    "stargazers_count": 0,
-    "pushed_at": "2026-05-28T22:26:19Z",
-    "release": null,
-    "languages": {
-      "HTML": 392490
-    }
-  },
-  {
     "name": "firefighters-simulation",
     "description": "An agent-based simulation modeling an autonomous forest fire detection and suppression system. The project demonstrates coordinated behavior between different types of emergency response units to protect a virtual forest from wildfires.",
     "html_url": "https://github.com/retr0sity/firefighters-simulation",
@@ -245,21 +231,6 @@
     "languages": {
       "Shell": 29779,
       "CSS": 7556
-    }
-  },
-  {
-    "name": "reverse_engineering",
-    "description": null,
-    "html_url": "https://github.com/retr0sity/reverse_engineering",
-    "homepage": null,
-    "has_pages": false,
-    "topics": [],
-    "stargazers_count": 0,
-    "pushed_at": "2026-11-03T23:43:32Z",
-    "release": null,
-    "languages": {
-      "C++": 3727,
-      "C": 611
     }
   },
   {
