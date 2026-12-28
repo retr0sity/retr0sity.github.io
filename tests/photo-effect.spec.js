@@ -2,12 +2,15 @@ const { test, expect } = require('@playwright/test');
 const { fakeInternet } = require('./helpers');
 
 const portrait = { name: 'portrait', path: '/', photo: '.portrait img' };
-const pictures = [
+const photos = [
   portrait,
-  { name: 'Speak2Sheet', path: '/', photo: '.screens img.only-light' },
-  { name: "A Feather's Weight", path: '/', photo: '.opening img' },
   { name: 'About', path: '/about/', photo: '.post-content img' },
   { name: 'My focus', path: '/focus/', photo: '.focus-intro img' },
+];
+const pictures = [
+  ...photos,
+  { name: 'Speak2Sheet', path: '/', photo: '.screens img.only-light' },
+  { name: "A Feather's Weight", path: '/', photo: '.opening img' },
 ];
 
 async function open(page, { path, photo }) {
@@ -22,7 +25,7 @@ async function open(page, { path, photo }) {
   return { img, at, effect: page.locator('canvas.photo-effect') };
 }
 
-for (const where of [portrait]) {
+for (const where of photos) {
   test(`the photo ${where.name} falls apart under the mouse and comes back`, async ({ page, isMobile }) => {
     test.skip(isMobile, 'needs a mouse');
     const { img, at, effect } = await open(page, where);
@@ -73,7 +76,7 @@ for (const deviceScaleFactor of [1, 1.25, 1.5, 2])
         expect(enough).toBeLessThan(1.3);
       });
 
-    for (const where of [portrait])
+    for (const where of photos)
       test(`the photo ${where.name} looks the same elsewhere while the effect runs`, async ({ page, isMobile }) => {
         test.skip(isMobile, 'needs a mouse');
         const { at, effect } = await open(page, where);
