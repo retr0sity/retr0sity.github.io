@@ -1,66 +1,39 @@
 const { test, expect } = require('@playwright/test');
 const { fakeInternet } = require('./helpers');
+const projects = require('../data/projects.json');
 
-test('lists the repositories, without asking GitHub', async ({ page }) => {
-  const asked = [];
-  page.on('request', (request) => { if (request.url().includes('api.github.com')) asked.push(request.url()); });
+const names = (page) => page.locator('.project-card:visible h2').allTextContents();
+const mainLanguage = ({ languages }) => Object.keys(languages).sort((a, b) => languages[b] - languages[a])[0];
+
+test.beforeEach(async ({ page }) => {
   await fakeInternet(page);
   await page.goto('/projects/');
-  await expect(page.frameLocator('#projects-iframe').locator('.project-card')).toHaveCount(30);
+});
+
+test('shows all projects, newest first, without asking anyone else', async ({ page }) => {
+  const asked = [];
+  page.on('request', (request) => { if (!request.url().includes('localhost')) asked.push(request.url()); });
+  await page.reload();
+  const newest = [...projects].sort((a, b) => b.pushed_at.localeCompare(a.pushed_at)).map((p) => p.name);
+  expect(await names(page)).toEqual(newest);
   expect(asked).toEqual([]);
 });
 
-test('the list that is saved in the repository can be shown', async ({ page }) => {
-  await fakeInternet(page);
-  await page.unroute('**/projects.json');
-  await page.goto('/projects/');
-  await expect(page.frameLocator('#projects-iframe').locator('.project-card')).toHaveCount(require('../static/projects.json').length);
+test('filters by main language', async ({ page }) => {
+  await page.getByRole('button', { name: 'C#', exact: true }).click();
+  const expected = projects.filter((p) => mainLanguage(p) === 'C#').map((p) => p.name).sort();
+  expect(expected.length).toBeGreaterThan(0);
+  expect((await names(page)).sort()).toEqual(expected);
+  await page.getByRole('button', { name: /^All/ }).click();
+  expect((await names(page)).length).toBe(projects.length);
 });
 
-test('filters by language', async ({ page }) => {
-  await fakeInternet(page);
-  await page.goto('/projects/');
-  const list = page.frameLocator('#projects-iframe');
-  await list.locator('[data-filter="C"]').click();
-  await expect(list.locator('.project-card')).toHaveCount(3);
+test('sorts by name', async ({ page }) => {
+  await page.getByLabel('Sort by').selectOption('name');
+  expect(await names(page)).toEqual(projects.map((p) => p.name).sort((a, b) => a.localeCompare(b)));
 });
 
-// How far the list can scroll inside its own frame, and how much empty room is left below it
-const measure = (page) => page.evaluate(() => {
-  const frame = document.getElementById('projects-iframe');
-  const inside = frame.contentDocument;
-  const root = document.documentElement;
-  return {
-    hidden: inside.documentElement.scrollHeight - frame.clientHeight,
-    empty: frame.clientHeight - Math.ceil(inside.body.getBoundingClientRect().height),
-    sideways: root.scrollWidth - root.clientWidth,
-  };
-});
-const fits = { hidden: 0, empty: 0, sideways: 0 };
-
-test('only the page itself scrolls, not the list inside it', async ({ page }) => {
-  await fakeInternet(page);
-  await page.goto('/projects/');
-  await expect(page.frameLocator('#projects-iframe').locator('.project-card')).toHaveCount(30);
-  await expect.poll(() => measure(page)).toEqual(fits);
-
-  // The frame used to jump back to a fixed height after two seconds
-  await page.waitForTimeout(2500);
-  expect(await measure(page)).toEqual(fits);
-});
-
-test('the list keeps fitting after a filter and after the window changes', async ({ page }) => {
-  await fakeInternet(page);
-  await page.goto('/projects/');
-  const list = page.frameLocator('#projects-iframe');
-  await expect(list.locator('.project-card')).toHaveCount(30);
-
-  await list.locator('[data-filter="C"]').click();
-  await expect(list.locator('.project-card')).toHaveCount(3);
-  await expect.poll(() => measure(page)).toEqual(fits);
-
-  await list.locator('[data-filter="all"]').click();
-  await page.setViewportSize({ width: 800, height: 600 });
-  await expect(list.locator('.project-card')).toHaveCount(30);
-  await expect.poll(() => measure(page)).toEqual(fits);
+test('the old address of the list leads to the projects', async ({ page }) => {
+  await page.goto('/github-projects.html');
+  await expect(page).toHaveURL(/\/projects\/$/);
 });

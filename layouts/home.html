@@ -1,0 +1,111 @@
+{{- define "main" }}
+{{- $cv := "https://retr0sity.github.io/cv/" }}
+<div class="wide">
+
+<section class="intro">
+  <div class="intro-text">
+    <h1>Ioannis Karkalas</h1>
+    <p class="lead">I build software, then take it apart to see how it breaks.</p>
+    <p>MSc student in Computer Science and Engineering at DTU in Denmark, specializing in cybersecurity. I also make games and apps in Unity.</p>
+    <p class="actions"><a class="button" href="{{ $cv }}">Read my CV</a> <a class="button quiet" href="#work">See my work</a></p>
+    <ul class="links">
+      <li><a href="https://github.com/retr0sity">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/ioannis-karkalas/">LinkedIn</a></li>
+      <li><a href="mailto:ioannis.karkalas.cs@gmail.com">Email</a></li>
+    </ul>
+  </div>
+  <div class="portrait">
+    {{ partial "photo.html" (dict
+      "src" "profile.png" "alt" "Drawing of Ioannis playing a game at his desk"
+      "widths" (slice 340 400 520 650 768) "ratio" 1.0
+      "sizes" "min(520px, 100vw - 48px)" "format" "webp q92"
+      "attributes" (dict "data-assemble" "" "fetchpriority" "high")) }}
+    <button type="button" class="apart" hidden>Take it apart</button>
+  </div>
+</section>
+
+<section class="work" id="work">
+  <h2>Selected work</h2>
+
+  <article class="feature">
+    <div class="text">
+      <h3>Speak2Sheet</h3>
+      <p>Entering exam grades is slow and easy to get wrong. With Speak2Sheet you say a student's name and grade while looking at the paper, and it fills in the right cell. It understands Greek and English, and works without the internet.</p>
+      <p>It was my bachelor thesis. I have since replaced its speech model, which brought the errors in Greek down to a quarter.</p>
+      <dl class="bars">
+        <div><dt>Before</dt><dd style="--value: 100%">38.0%</dd></div>
+        <div><dt>Now</dt><dd style="--value: 23.4%">8.9%</dd></div>
+      </dl>
+      <p class="small">Wrong words in Greek, measured on 40 recordings. <a href="https://github.com/retr0sity/speak2sheet#choice-of-speech-model">How I measured it</a></p>
+      <p class="actions"><a class="button" href="https://retr0sity.github.io/speak2sheet/">Try it in the browser</a> <a href="https://github.com/retr0sity/speak2sheet">Code</a></p>
+    </div>
+    <div class="screens">
+      {{- range slice "light" "dark" }}
+      {{ partial "photo.html" (dict
+        "src" (printf "images/speak2sheet-%s.png" .) "alt" "Speak2Sheet listening for the grade of the selected student"
+        "widths" (slice 480 720 960 1280 1600 1920) "ratio" 0.5625
+        "sizes" "(min-width: 860px) min(55vw, 720px), 100vw" "format" "webp q92"
+        "attributes" (dict "class" (printf "only-%s" .) "loading" "lazy" "data-still" "")) }}
+      {{- end }}
+    </div>
+  </article>
+
+  <div class="pair">
+    <article class="game">
+      {{ partial "photo.html" (dict
+        "src" "images/feathers-weight.jpg" "alt" "The hand-drawn title screen of A Feather's Weight"
+        "widths" (slice 420 640 840 1080 1260 1800) "ratio" 0.6949
+        "sizes" "(min-width: 860px) min(50vw, 620px), 100vw" "format" "jpg q88"
+        "attributes" (dict "loading" "lazy")) }}
+      <h3>A Feather's Weight</h3>
+      <p>A hand-drawn game about being a young adult in Greece, made by a small team. I was one of its three programmers.</p>
+      <p class="actions"><a href="https://svelto-hotza.itch.io/a-feathers-weight-demo">Play the demo</a> <a href="https://github.com/retr0sity/projectargos">Code</a></p>
+    </article>
+    <article class="manjo">
+      <h3>Manjo</h3>
+      <p>A Danish party game for iPhone and Android, made in Unity. Gather your friends, put the phones in the middle and play.</p>
+      <p>I work on the app and its releases: both phone versions, automated builds, and the check that tells players when to update.</p>
+      <p class="actions"><a href="https://apps.apple.com/dk/app/manjo/id6575389192">App Store</a> <a href="https://play.google.com/store/apps/details?id=com.vectraplay.manjo">Google Play</a></p>
+    </article>
+  </div>
+
+  <h3 class="under">Closer to the machine</h3>
+  <ul class="rows">
+    <li><a href="https://github.com/retr0sity/malloc-debug"><b>malloc-debug</b> <span>Hooks into a running Windows program through its import table, and reports the memory it never frees.</span> <i>C, Windows</i></a></li>
+    <li><a href="https://github.com/retr0sity/brainf.ck-cpu"><b>Brainf*ck CPU</b> <span>A processor of my own design that runs the language with only eight commands.</span> <i>ActSim</i></a></li>
+    <li><a href="https://github.com/retr0sity/mini_wget_c"><b>mini_wget_c</b> <span>Downloads files over HTTP with nothing but sockets, to learn what a library normally hides.</span> <i>C, Linux</i></a></li>
+    <li><a href="https://github.com/retr0sity/retr0sity_dots"><b>retr0sity_dots</b> <span>My Linux desktop, ready to install on five distributions.</span> <i>Hyprland</i></a></li>
+  </ul>
+  <p><a class="button quiet" href="/projects/">All {{ len hugo.Data.projects }} projects</a></p>
+</section>
+
+<section class="path">
+  <h2>Where I've been</h2>
+  <ol>
+    <li><time>2026 to 2028</time><div><h3>MSc Computer Science and Engineering</h3><p>Technical University of Denmark, specializing in cybersecurity</p></div></li>
+    <li><time>2025 to 2026</time><div><h3>Unity and C# developer</h3><p>Indie Games Startup. Built the physics-based interaction for a game prototype</p></div></li>
+    <li><time>2025</time><div><h3>ICT instructor</h3><p>JOIST Innovation Park, Larissa. Taught programming, robotics and game development</p></div></li>
+    <li><time>2024 to 2025</time><div><h3>Technical project manager</h3><p>University of Thessaly. Coordinated about ten people on a learning app for Greek primary schools</p></div></li>
+    <li><time>2021 to 2025</time><div><h3>BSc Digital Systems</h3><p>University of Thessaly, Larissa</p></div></li>
+  </ol>
+</section>
+
+<section class="news">
+  <h2>Latest on GitHub</h2>
+  <ul class="rows">
+    {{- range first 4 (sort (where hugo.Data.projects "description" "ne" nil) "pushed_at" "desc") }}
+    <li><a href="{{ with .release }}{{ .html_url }}{{ else }}{{ .html_url }}{{ end }}"><b>{{ .name }}</b>
+      {{ with .release }}<span>Released version {{ strings.TrimPrefix "v" .name }}</span> <i>{{ time.Format "2 January 2006" .published_at }}</i>
+      {{- else }}<span>Updated</span> <i>{{ time.Format "2 January 2006" .pushed_at }}</i>{{ end }}</a></li>
+    {{- end }}
+  </ul>
+</section>
+
+<section class="contact" id="contact">
+  <h2>Let's talk</h2>
+  <p>About security, software, a game, or a CTF challenge you're stuck on.</p>
+  <p class="actions"><a class="button" href="mailto:ioannis.karkalas.cs@gmail.com">Write to me</a> <a class="button quiet" href="https://www.linkedin.com/in/ioannis-karkalas/">Connect on LinkedIn</a></p>
+</section>
+
+</div>
+{{- end }}

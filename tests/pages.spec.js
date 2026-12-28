@@ -2,10 +2,10 @@ const { test, expect } = require('@playwright/test');
 const { fakeInternet } = require('./helpers');
 
 const pages = [
-  { path: '/', heading: /Welcome to my website/ },
-  { path: '/about/', heading: 'About Me' },
+  { path: '/', heading: 'Ioannis Karkalas' },
+  { path: '/about/', heading: 'About me' },
   { path: '/projects/', heading: 'Projects' },
-  { path: '/focus/', heading: 'My Focus' },
+  { path: '/focus/', heading: 'My focus' },
 ];
 
 for (const { path, heading } of pages) {
@@ -29,11 +29,41 @@ for (const { path, heading } of pages) {
   });
 }
 
-test('the old /games/ address leads to My Focus', async ({ page }) => {
+test('the old /games/ address leads to My focus', async ({ page }) => {
   await fakeInternet(page);
   await page.goto('/games/');
   await expect(page).toHaveURL(/\/focus\/$/);
 });
+
+for (const { path } of pages)
+  for (const [colorScheme, width] of [['light'], ['dark'], ['light', 340], ['dark', 800]])
+    test(`${path} fits ${width ? `a window of ${width}` : 'the screen'} and has readable text in ${colorScheme}`, async ({ page }) => {
+      if (width) await page.setViewportSize({ width, height: 700 });
+      await page.emulateMedia({ colorScheme });
+      await fakeInternet(page);
+      await page.goto(path);
+      const problems = await page.evaluate(() => {
+        const found = [], root = document.documentElement;
+        if (root.scrollWidth > root.clientWidth) found.push('scrolls sideways');
+        for (const e of document.querySelectorAll('main p, main h1, main h2, main h3, main li, main td, main img, main button, main .button, .menu')) {
+          const { right, width } = e.getBoundingClientRect();
+          if (width && right > root.clientWidth - 10) found.push(`too close to the edge: ${e.tagName} ${e.textContent.trim().slice(0, 40)}`);
+        }
+        const canvas = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+        const rgb = (color) => { canvas.clearRect(0, 0, 1, 1); canvas.fillStyle = color; canvas.fillRect(0, 0, 1, 1); return [...canvas.getImageData(0, 0, 1, 1).data]; };
+        const light = (c) => { const [r, g, b] = c.map((v) => (v /= 255) <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+        for (const e of document.querySelectorAll('main h1, main h2, main h3, main p, main a, main li, main td, main button, main dd, main time, .menu a')) {
+          if (!e.checkVisibility() || ![...e.childNodes].some((n) => n.nodeType === 3 && n.data.trim())) continue;
+          let behind = e, back = [0, 0, 0, 0];
+          while (behind && back[3] < 255) { back = rgb(getComputedStyle(behind).backgroundColor); behind = behind.parentElement; }
+          const a = light(rgb(getComputedStyle(e).color).slice(0, 3)), b = light(back.slice(0, 3));
+          const contrast = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+          if (contrast < 4.5) found.push(`${contrast.toFixed(1)}: ${e.textContent.trim().slice(0, 40)}`);
+        }
+        return found;
+      });
+      expect(problems).toEqual([]);
+    });
 
 for (const path of ['/about/', '/focus/'])
   test(`the photo on ${path} lines up with the text`, async ({ page }) => {
