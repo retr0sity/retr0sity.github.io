@@ -34,3 +34,14 @@ test('the old /games/ address leads to My Focus', async ({ page }) => {
   await page.goto('/games/');
   await expect(page).toHaveURL(/\/focus\/$/);
 });
+
+for (const path of ['/about/', '/focus/'])
+  test(`the photo on ${path} lines up with the text`, async ({ page }) => {
+    await fakeInternet(page);
+    await page.goto(path);
+    const sides = (locator) => locator.evaluate((e) => {
+      const { left, right } = e.getBoundingClientRect();
+      return { left: Math.round(left), right: Math.round(right) };
+    });
+    expect(await sides(page.locator('.post-content img').first())).toEqual(await sides(page.locator('.post-content h2').first()));
+  });
