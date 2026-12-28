@@ -1,5 +1,5 @@
-// Where the mouse moves over a photo, the photo falls apart into small pieces, which come back together
-// once the mouse is still. Without a mouse, or if someone prefers less motion, photos stay as they are.
+// Where the mouse moves over the portrait, it falls apart into small pieces, which come back together
+// once the mouse is still. Without a mouse, or if someone prefers less motion, it stays as it is.
 (() => {
   const PIECE = 5;       // width of a piece, in pixels
   const RADIUS = 110;    // how far from the mouse the photo falls apart
@@ -169,5 +169,5 @@
     if (!seen) img.decode().then(() => scatter(true), () => {});
   }
 
-  document.querySelectorAll('.post-content img, .wide img').forEach(attach);
+  document.querySelectorAll('.portrait img').forEach(attach);
 })();

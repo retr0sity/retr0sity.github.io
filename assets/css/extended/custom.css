@@ -90,7 +90,54 @@ h1, h2, h3, .logo a, .lead { font-family: "Familjen Grotesk", Figtree, system-ui
 .bars dd::before { content: ""; height: 22px; width: calc(var(--value) * 0.78); border-radius: 4px; background: var(--tertiary); }
 .bars div:last-child dd::before { background: var(--sunset); }
 .pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px 56px; margin-bottom: 72px; }
-.game img { width: 100%; height: auto; border-radius: 12px; margin-bottom: 20px; }
+.picture { position: relative; margin-bottom: 20px; }
+.picture img { display: block; width: 100%; height: auto; border-radius: 12px; }
+.feather-effect { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 12px; pointer-events: none; }
+
+/* Three phones in a row, that become loose cards while the mouse is over them */
+.phones { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); perspective: 1000px; --x: 0; --y: 0; }
+.phones img { border-radius: 0; transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.3, 1), border-radius 0.35s, box-shadow 0.35s; }
+.phones img:first-child { border-radius: 12px 0 0 12px; }
+.phones img:last-child { border-radius: 0 12px 12px 0; }
+.phones.lively img { border-radius: 14px; transform: scale(0.9) rotateY(calc(var(--x) * 12deg)) rotateX(calc(var(--y) * -8deg)); }
+.phones.lively .near { z-index: 1; position: relative; transform: translateZ(45px) rotateY(calc(var(--x) * 9deg)) rotateX(calc(var(--y) * -9deg)); box-shadow: 0 6px 18px -6px rgb(20 10 40 / 0.6); }
+
+/* What changes in Speak2Sheet while someone speaks. The colours are those of the app */
+.screens { position: relative; --row: #ffffff; --cell: #eef9f2; --chosen: #d3f1df; --bar: #bfcfc4; --head: #f3f6f4; --ink: #14231b; --plain: #3c4a43; --faint: #5d6f66; }
+[data-theme="dark"] .screens { --row: #16201b; --cell: #1a3225; --chosen: #23462f; --bar: #43574b; --head: #0c1410; --ink: #e6eee9; --plain: #cdd8d2; --faint: #9aada2; }
+.demo-screen { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none; font: 400 20px Inter, sans-serif; letter-spacing: 0.6px; }
+.playing .demo-screen { opacity: 1; }
+.demo-screen text { fill: var(--plain); }
+.demo-screen .plain { fill: var(--row); }
+.demo-screen .cell { fill: var(--cell); }
+.demo-screen .chosen { fill: var(--chosen); opacity: 0; transition: opacity 0.2s; }
+.demo-screen .now .chosen { opacity: 1; }
+.demo-screen .scroll { fill: var(--bar); }
+.demo-screen .faint, .demo-screen .count { fill: var(--faint); }
+.demo-screen .count { font-size: 18px; }
+.demo-screen .head { fill: var(--head); }
+.demo-screen .panel { fill: #0f2e1f; }
+.demo-screen .student { fill: #fff; font-size: 32px; font-weight: 600; text-anchor: middle; }
+.demo-screen .grade { fill: var(--ink); font-weight: 600; opacity: 0; transform-box: fill-box; transform-origin: left center; }
+.demo-screen .graded .grade { opacity: 1; animation: written 0.45s cubic-bezier(0.2, 1.4, 0.4, 1); }
+.demo-screen .ring { fill: none; stroke: #f0665b; stroke-width: 10; opacity: 0; transform-origin: 1664px 418px; }
+.speaking .ring { animation: heard 0.7s ease-out infinite; }
+@keyframes written { from { opacity: 0; transform: scale(5); } }
+@keyframes heard { from { opacity: 0.9; transform: scale(1); } to { opacity: 0; transform: scale(1.35); } }
+.said {
+  position: absolute; left: 50%; bottom: -22px; translate: -50% 0; display: flex; align-items: center; gap: 12px; padding: 10px 18px;
+  border-radius: 12px; background: #0f2e1f; color: #fff; font-weight: 600; white-space: nowrap; box-shadow: 0 12px 28px -8px rgb(0 0 0 / 0.5);
+  opacity: 0; transition: opacity 0.3s; pointer-events: none;
+}
+.said:has(.words:not(:empty)) { opacity: 1; }
+.done .said { opacity: 0; }
+.wave { display: flex; align-items: center; gap: 3px; height: 24px; }
+.wave i { width: 3px; height: 100%; border-radius: 2px; background: #4bd07f; transform: scaleY(0.15); transition: transform 0.15s; }
+.speaking .wave i { animation: speak 0.42s ease-in-out infinite alternate; }
+.wave i:nth-child(3n+1) { animation-delay: -0.31s; animation-duration: 0.35s; }
+.wave i:nth-child(3n+2) { animation-delay: -0.12s; animation-duration: 0.5s; }
+.wave i:nth-child(4n) { animation-delay: -0.24s; animation-duration: 0.29s; }
+@keyframes speak { from { transform: scaleY(0.2); } to { transform: scaleY(1); } }
 .wide .rows { border-top: 1px solid var(--border); margin-bottom: 32px; }
 .rows a { display: grid; grid-template-columns: 200px minmax(0, 1fr) auto; gap: 4px 24px; padding: 18px 0; border-bottom: 1px solid var(--border); text-decoration: none; color: var(--content); }
 .rows b { font: 700 20px/1.4 "Familjen Grotesk", Figtree, sans-serif; color: var(--link); }
