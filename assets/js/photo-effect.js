@@ -1,4 +1,4 @@
-// Where the mouse moves over the portrait, it falls apart into small pieces, which come back together
+// Where the mouse moves over the portrait or the photo of a page, it falls apart into small pieces, which come back together
 // once the mouse is still. Without a mouse, or if someone prefers less motion, it stays as it is.
 (() => {
   const PIECE = 5;       // width of a piece, in pixels
@@ -169,5 +169,5 @@
     if (!seen) img.decode().then(() => scatter(true), () => {});
   }
 
-  document.querySelectorAll('.portrait img').forEach(attach);
+  document.querySelectorAll('.portrait img, .post-content img, .focus-intro img').forEach(attach);
 })();
