@@ -25,6 +25,12 @@ for (const file of files) {
   if (/^content\/.*\.md$/.test(file) && /^draft\s*[:=]\s*true/m.test(text)) report('is a draft, so it would be missing from the website');
 }
 
+// The website must be built with the version of Hugo that the tests use
+const deployment = '.github/workflows/hugo.yml';
+const tested = require('../package.json').devDependencies['hugo-extended'];
+if (!fs.readFileSync(deployment, 'utf8').includes(`hugo-version: '${tested}'`))
+  problems.push({ file: deployment, text: `does not use Hugo ${tested}, the version in package.json` });
+
 for (const { file, text } of problems)
   console.log(process.env.GITHUB_ACTIONS ? `::error file=${file}::${file} ${text}` : `${file} ${text}`);
 console.log(problems.length ? `${problems.length} problem(s)` : `OK: ${files.length} files`);
