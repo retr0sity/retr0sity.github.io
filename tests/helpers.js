@@ -18,7 +18,8 @@ const tailwind = `
     * { box-sizing: border-box; }
     .hidden { display: none; }
     .grid { display: grid; gap: 24px; }
-    .project-card { height: 320px; }
+    svg { width: 20px; height: 20px; }
+    .project-card { min-height: 320px; }
     @media (min-width: 768px) { .grid { grid-template-columns: repeat(2, 1fr); } }
     @media (min-width: 1024px) { .grid { grid-template-columns: repeat(3, 1fr); } }
   \`;
