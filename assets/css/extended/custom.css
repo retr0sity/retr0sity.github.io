@@ -80,7 +80,7 @@ h1, h2, h3, .logo a, .lead { font-family: "Familjen Grotesk", Figtree, system-ui
 /* Selected work */
 .feature { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px 56px; align-items: center; margin-bottom: 72px; }
 .wide .feature h3 { font-size: 34px; }
-.screens img { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 24px 48px -24px rgb(43 33 71 / 0.45); }
+.screens img { width: 100%; height: auto; border-radius: 12px; box-shadow: 0 0 0 1px var(--border), 0 24px 48px -24px rgb(43 33 71 / 0.45); }
 .only-dark, [data-theme="dark"] .only-light { display: none; }
 [data-theme="dark"] .only-dark { display: block; }
 .bars { margin: 20px 0 8px; }
@@ -91,11 +91,6 @@ h1, h2, h3, .logo a, .lead { font-family: "Familjen Grotesk", Figtree, system-ui
 .bars div:last-child dd::before { background: var(--sunset); }
 .pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px 56px; margin-bottom: 72px; }
 .game img { width: 100%; height: auto; border-radius: 12px; margin-bottom: 20px; }
-.manjo { background: var(--sunset); border-radius: 12px; padding: clamp(28px, 4vw, 48px); display: flex; flex-direction: column; justify-content: flex-end; }
-.wide .manjo h3 { font-size: clamp(56px, 8vw, 104px); line-height: 0.9; letter-spacing: -0.04em; margin-bottom: auto; padding-bottom: 32px; }
-.wide .manjo h3, .wide .manjo p, .wide .manjo a { color: #2a1420; }
-.wide .manjo p { font-size: 18px; }
-.manjo a { font-weight: 600; }
 .wide .rows { border-top: 1px solid var(--border); margin-bottom: 32px; }
 .rows a { display: grid; grid-template-columns: 200px minmax(0, 1fr) auto; gap: 4px 24px; padding: 18px 0; border-bottom: 1px solid var(--border); text-decoration: none; color: var(--content); }
 .rows b { font: 700 20px/1.4 "Familjen Grotesk", Figtree, sans-serif; color: var(--link); }
