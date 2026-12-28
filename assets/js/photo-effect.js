@@ -120,6 +120,29 @@
       scene = null;
     }
 
+    function start() {
+      if (scene) return true;
+      scene = build();
+      if (!scene) return false;
+      img.after(scene.canvas);
+      scene.time = performance.now();
+      scene.frame = requestAnimationFrame(draw);
+      return true;
+    }
+
+    // Throws all pieces: away from the middle, or to places from where they come together
+    function scatter(assemble) {
+      if (calm.matches || !start()) return;
+      const s = scene, reach = Math.min(s.width, s.height) / s.density;
+      for (let i = 0; i < s.count; i++) {
+        const dx = (i % s.columns + 0.5) * s.piece - s.width / 2, dy = (Math.floor(i / s.columns) + 0.5) * s.piece - s.height / 2;
+        const angle = Math.atan2(dy, dx) + (Math.random() - 0.5) * 2, far = Math.random() * reach;
+        if (assemble) { s.x[i] = Math.cos(angle) * far * 0.6; s.y[i] = Math.sin(angle) * far * 0.6; }
+        else { s.vx[i] += Math.cos(angle) * far * 0.12; s.vy[i] += Math.sin(angle) * far * 0.12; }
+        s.loose[i] = 1;
+      }
+    }
+
     let last = null;
     img.addEventListener('pointermove', (event) => {
       if (event.pointerType !== 'mouse' || calm.matches) return;
@@ -128,18 +151,23 @@
       const from = last;
       last = place;
       if (!from) return;
-      if (!scene) {
-        scene = build();
-        if (!scene) return;
-        img.after(scene.canvas);
-        scene.time = performance.now();
-        scene.frame = requestAnimationFrame(draw);
-      }
-      loosen(scene, from, place);
+      if (start()) loosen(scene, from, place);
     });
     img.addEventListener('pointerleave', () => { last = null; });
     window.addEventListener('resize', stop);
+
+    // The portrait on the home page comes together on the first visit, and has a button to take it apart
+    if (!('assemble' in img.dataset)) return;
+    const button = img.parentElement.querySelector('button');
+    if (button) {
+      button.hidden = calm.matches;
+      calm.addEventListener('change', () => { button.hidden = calm.matches; });
+      button.addEventListener('click', () => scatter(false));
+    }
+    let seen = true;
+    try { seen = sessionStorage.assembled; sessionStorage.assembled = 'yes'; } catch { /* storage is blocked */ }
+    if (!seen) img.decode().then(() => scatter(true), () => {});
   }
 
-  document.querySelectorAll('.post-content img, .profile img').forEach(attach);
+  document.querySelectorAll('.post-content img, .wide img:not([data-still])').forEach(attach);
 })();
