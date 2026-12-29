@@ -75,3 +75,9 @@ for (const path of ['/about/'])
     });
     expect(await sides(page.locator('.post-content img').first())).toEqual(await sides(page.locator('.post-content h2').first()));
   });
+
+test('Manjo on the About page links to its own website', async ({ page }) => {
+  await fakeInternet(page);
+  await page.goto('/about/');
+  await expect(page.locator('.post-content').getByRole('link', { name: 'Manjo', exact: true })).toHaveAttribute('href', 'https://manjoapp.dk/');
+});
