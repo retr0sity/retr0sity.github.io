@@ -72,10 +72,15 @@ h1, h2, h3, .logo a, .lead { font-family: "Familjen Grotesk", Figtree, system-ui
 .wide .intro .button.quiet { background: transparent; color: var(--room-text); border-color: #7d6da6; }
 .links { display: flex; flex-wrap: wrap; gap: 4px 24px; }
 .wide .intro .links a { color: var(--room-text); display: inline-block; padding: 8px 0; }
-.portrait { position: relative; }
+.portrait { position: relative; display: grid; gap: 20px; }
 .portrait img { display: block; width: 100%; aspect-ratio: 1; }
-.apart { position: absolute; right: 0; bottom: 0; z-index: 1; background: var(--room); color: var(--room-text); border-color: #7d6da6; }
-.apart[hidden] { display: none; }
+.apart { justify-self: center; background: var(--room); color: var(--room-text); border-color: #7d6da6; }
+/* Next to the text, the picture leaves room for its button on low screens */
+@media (min-width: 860px) {
+  .portrait img { width: min(100%, max(320px, 100vh - var(--header-height) - 148px)); justify-self: center; }
+}
+/* Keeps its place until the script shows it, so that nothing jumps */
+.apart[hidden] { visibility: hidden; }
 
 /* Selected work */
 .feature { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px 56px; align-items: center; margin-bottom: 72px; }
@@ -243,5 +248,6 @@ h1, h2, h3, .logo a, .lead { font-family: "Familjen Grotesk", Figtree, system-ui
 }
 @media (prefers-reduced-motion: reduce) {
   .wide a.button, .apart, .has-demo { transition: none; }
+  .apart[hidden] { display: none; }
   .has-demo:hover, .has-demo:has(.demo:focus-visible) { transform: none; }
 }
