@@ -51,6 +51,8 @@ test('a card with a demo lights up and opens the demo, others do not', async ({ 
     await page.waitForTimeout(300);
     expect((await look(card)) !== before).toBe(changes);
   }
+  // The name is the link, so there is no extra button
+  await expect(withDemo.getByRole('link')).toHaveText(['speak2sheet', 'Code']);
   // Clicking the text opens the demo, and the link to the code still leads to the code
   const opened = [];
   page.on('request', (request) => { if (request.isNavigationRequest()) opened.push(request.url()); });
