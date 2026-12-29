@@ -119,3 +119,17 @@ test('nothing moves on the home page if someone prefers less motion', async ({ p
   await expect(page.locator('canvas.photo-effect')).toHaveCount(0);
   await expect(page.locator('.apart')).toBeHidden();
 });
+
+test('the button is below the portrait, not on top of it', async ({ page, isMobile }) => {
+  await fakeInternet(page);
+  const height = 680;
+  for (const width of isMobile ? [320, 412] : [860, 1024, 1366, 1920]) {
+    await page.setViewportSize({ width, height });
+    await page.goto('/');
+    const photo = await page.locator('.portrait img').boundingBox();
+    const button = await page.getByRole('button', { name: 'Take it apart' }).boundingBox();
+    expect(button.y, `${width} pixels wide`).toBeGreaterThanOrEqual(photo.y + photo.height + 12);
+    if (!isMobile) expect(button.y + button.height, `${width} pixels wide`).toBeLessThanOrEqual(height);
+    expect(Math.abs(button.x + button.width / 2 - photo.x - photo.width / 2), `${width} pixels wide`).toBeLessThan(2);
+  }
+});
