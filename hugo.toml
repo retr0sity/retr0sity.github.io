@@ -28,6 +28,9 @@ theme = 'PaperMod'
   name = "itch.io"
   url = "https://svelto-hotza.itch.io"
 
+[params.footer]
+  text = "[Privacy](/privacy/)"
+
 [menu]
   [[menu.main]]
     name = "Projects"

@@ -169,7 +169,7 @@ h1, h2, h3, .logo a, .lead { font-family: "Familjen Grotesk", Figtree, system-ui
 .filters { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin: 28px 0; }
 .filters[hidden], .project-card[hidden] { display: none; }
 .filters div { display: flex; flex-wrap: wrap; gap: 8px; }
-.filters button, .filters select { min-height: 44px; padding: 6px 16px; border: 1px solid var(--border); border-radius: 10px; background: var(--entry); color: var(--primary); font: 500 16px/1.2 Figtree, system-ui, sans-serif; cursor: pointer; }
+.filters button, .filters select, #count { min-height: 44px; padding: 6px 16px; border: 1px solid var(--border); border-radius: 10px; background: var(--entry); color: var(--primary); font: 500 16px/1.2 Figtree, system-ui, sans-serif; cursor: pointer; }
 .filters button[aria-pressed="true"] { background: var(--link); border-color: var(--link); color: var(--theme); }
 .filters label { color: var(--secondary); }
 .filters select { margin-left: 8px; }
