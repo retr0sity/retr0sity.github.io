@@ -6,6 +6,7 @@ const pages = [
   { path: '/about/', heading: 'About me' },
   { path: '/projects/', heading: 'Projects' },
   { path: '/focus/', heading: 'My focus' },
+  { path: '/privacy/', heading: 'Privacy' },
 ];
 
 for (const { path, heading } of pages) {
