@@ -17,6 +17,8 @@ for (const { path, heading } of pages) {
 
     expect((await page.goto(path)).status()).toBe(200);
     await expect(page.getByRole('heading', { level: 1, name: heading })).toBeVisible();
+    // The drawings belong to the projects. A file named like one of the theme's once put them on every ordinary page
+    if (path !== '/projects/') await expect(page.locator('svg.cover')).toHaveCount(0);
 
     // The theme always names a Safari pinned tab icon (mask-icon), which only old versions of Safari ask for
     const targets = await page.locator('a[href], img[src], link[href]:not([rel="mask-icon"]), script[src]').evaluateAll((elements) =>
