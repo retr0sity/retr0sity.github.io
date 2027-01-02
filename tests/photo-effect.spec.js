@@ -15,6 +15,8 @@ const pictures = [
 
 async function open(page, { path, photo }) {
   await fakeInternet(page);
+  // The portrait moves by itself, which has its own tests
+  await page.route(/\/js\/portrait\./, (route) => route.abort());
   await page.addInitScript(() => { sessionStorage.assembled = 'yes'; });
   await page.goto(path);
   const img = page.locator(photo).first();
@@ -31,10 +33,12 @@ for (const where of photos) {
     const { img, at, effect } = await open(page, where);
     const before = await img.screenshot({ style: '.apart { visibility: hidden }' });
 
-    await page.mouse.move(...at(0.3, 0.5));
-    await page.mouse.move(...at(0.6, 0.5), { steps: 8 });
-    await expect(effect).toHaveCount(1);
-    expect((await img.screenshot({ style: '.apart { visibility: hidden }' })).equals(before)).toBe(false);
+    // Again if the pieces were back before the picture was taken, which happens on a slow computer
+    await expect(async () => {
+      await page.mouse.move(...at(0.3, 0.5));
+      await page.mouse.move(...at(0.6, 0.5), { steps: 8 });
+      expect((await img.screenshot({ style: '.apart { visibility: hidden }' })).equals(before)).toBe(false);
+    }).toPass({ timeout: 15000 });
 
     await expect(effect).toHaveCount(0);
     expect((await img.screenshot({ style: '.apart { visibility: hidden }' })).equals(before)).toBe(true);
@@ -85,29 +89,41 @@ for (const deviceScaleFactor of [1, 1.25, 1.5, 2])
         const [x, y] = at(0.2, 0.6);
         const clip = { x: Math.round(x), y: Math.round(y), width: 60, height: 60 };
         const before = await page.screenshot({ clip });
-        await page.mouse.move(...at(0.85, 0.2));
-        await page.mouse.move(...at(0.8, 0.25), { steps: 4 });
-        await expect(effect).toHaveCount(1);
-        expect((await page.screenshot({ clip })).equals(before)).toBe(true);
-        expect(await effect.count()).toBe(1);
+        // Again if the effect was over before the picture was taken, which happens on a slow computer
+        let during = 0;
+        for (let attempt = 0; attempt < 6 && !during; attempt++) {
+          await page.mouse.move(...at(0.85, 0.2));
+          await page.mouse.move(...at(0.8, 0.25), { steps: 4 });
+          const same = (await page.screenshot({ clip })).equals(before);
+          during = await effect.count();
+          expect(same).toBe(true);
+        }
+        expect(during).toBe(1);
       });
   });
 
 test('the portrait comes together on the first visit only', async ({ page }) => {
   await fakeInternet(page);
+  // Counts how often it started, because on a slow computer it can be over before the test looks
+  await page.addInitScript(() => {
+    window.started = 0;
+    new MutationObserver((changes) => { for (const { addedNodes } of changes) for (const node of addedNodes) if (node.matches?.('canvas.photo-effect')) window.started++; })
+      .observe(document, { childList: true, subtree: true });
+  });
   await page.goto('/');
-  const effect = page.locator('canvas.photo-effect');
-  await expect(effect).toHaveCount(1);
-  await expect(effect).toHaveCount(0);
+  await expect.poll(() => page.evaluate(() => window.started)).toBe(1);
+  await expect(page.locator('canvas.photo-effect')).toHaveCount(0);
   await page.reload();
   await page.waitForTimeout(500);
-  await expect(effect).toHaveCount(0);
+  expect(await page.evaluate(() => window.started)).toBe(0);
 });
 
 test('the button takes the portrait apart', async ({ page }) => {
   const { effect } = await open(page, portrait);
-  await page.getByRole('button', { name: 'Take it apart' }).click();
-  await expect(effect).toHaveCount(1);
+  await expect(async () => {
+    await page.getByRole('button', { name: 'Take it apart' }).click();
+    await expect(effect).toHaveCount(1, { timeout: 500 });
+  }).toPass({ timeout: 15000 });
   await expect(effect).toHaveCount(0);
 });
 

@@ -1,19 +1,26 @@
 {{- define "main" }}
 {{- $colors := dict "C" "#7d8590" "C#" "#2ea043" "C++" "#f34b7d" "Python" "#4b8bbe" "Java" "#b07219" "JavaScript" "#e3c93c" "HTML" "#e34c26" "CSS" "#8a5cc2" "PHP" "#7a86b8" "Shell" "#89e051" "NetLogo" "#ff6375" "EJS" "#a91e50" "PowerShell" "#3572a5" "ShaderLab" "#4f7cac" "HLSL" "#aace60" "Makefile" "#427819" }}
-{{- /* Demos that GitHub does not know about */}}
-{{- $demos := dict "maria-karra" "https://biremestudios.com/mariakarra/index.html" }}
+{{- $cards := hugo.Data.cards }}
 {{- $main := slice }}
-{{- $list := slice }}
-{{- range sort hugo.Data.projects "pushed_at" "desc" }}
+{{- $pinned := slice }}
+{{- $others := slice }}
+{{- $projects := sort hugo.Data.projects "pushed_at" "desc" }}
+{{- range $name, $card := $cards }}{{ if $card.private }}{{ $projects = $projects | append (dict "name" $name "languages" (dict $card.language 1)) }}{{ end }}{{ end }}
+{{- range $projects }}
+  {{- $card := index $cards .name | default dict }}
   {{- $total := 0 }}{{ range .languages }}{{ $total = add $total . }}{{ end }}
   {{- $languages := slice }}
   {{- range $name, $bytes := .languages }}{{ $languages = $languages | append (dict "name" $name "share" (mul 100.0 (div (float $bytes) $total))) }}{{ end }}
   {{- $languages = sort $languages "share" "desc" }}
-  {{- with $languages }}{{ $main = $main | append (index . 0).name }}{{ end }}
-  {{- $demo := index $demos .name }}
+  {{- $section := "Other" }}{{ with $languages }}{{ $section = (index . 0).name }}{{ end }}{{ with $card.section }}{{ $section = . }}{{ end }}
+  {{- if ne $section "Other" }}{{ $main = $main | append $section }}{{ end }}
+  {{- $demo := $card.demo }}
   {{- if not $demo }}{{ if in (.homepage | default "") "github.io" }}{{ $demo = .homepage }}{{ else if .has_pages }}{{ $demo = printf "https://retr0sity.github.io/%s/" .name }}{{ end }}{{ end }}
-  {{- $list = $list | append (dict "project" . "languages" $languages "demo" $demo) }}
+  {{- $entry := dict "project" . "languages" $languages "section" $section "demo" $demo "card" $card "pin" ($card.pin | default 0) }}
+  {{- if $card.pin }}{{ $pinned = $pinned | append $entry }}{{ else }}{{ $others = $others | append $entry }}{{ end }}
 {{- end }}
+{{- $list := sort $pinned "pin" }}
+{{- range $others }}{{ $list = $list | append . }}{{ end }}
 <div class="wide projects">
   <header>
     <h1>{{ .Title }}</h1>
@@ -21,31 +28,47 @@
     <div class="filters" hidden>
       <div role="group" aria-label="Main language">
         <button type="button" data-language="" aria-pressed="true">All {{ len $list }}</button>
-        {{- range (sort (uniq $main)) }}<button type="button" data-language="{{ . }}" aria-pressed="false">{{ . }}</button>{{ end }}
+        {{- range (sort (uniq $main)) | append "Other" }}<button type="button" data-language="{{ . }}" aria-pressed="false">{{ . }}</button>{{ end }}
       </div>
-      <label>Sort by <select id="sort"><option value="date">Last updated</option><option value="stars">Most stars</option><option value="name">Name</option></select></label>
+      <label>Sort by <select id="sort"><option value="pin">Highlights</option><option value="date">Last updated</option><option value="stars">Most stars</option><option value="name">Name</option></select></label>
     </div>
   </header>
+  {{- $popups := slice }}
   <ul class="cards">
-    {{- range $list }}
-    {{- $demo := .demo }}{{ $languages := .languages }}
+    {{- range $i, $entry := $list }}
+    {{- $demo := .demo }}{{ $languages := .languages }}{{ $card := .card }}
     {{- with .project }}
-    <li class="project-card{{ if $demo }} has-demo{{ end }}" data-name="{{ .name }}" data-date="{{ .pushed_at }}" data-stars="{{ .stargazers_count }}" data-language="{{ with $languages }}{{ (index . 0).name }}{{ end }}">
-      <div class="title"><h2>{{ if $demo }}<a class="demo" href="{{ $demo }}">{{ .name }}</a>{{ else }}{{ .name }}{{ end }}</h2>{{ if $demo }} <span class="badge">Live demo</span>{{ end }}</div>
-      {{- with .description }}<p>{{ . }}</p>{{ end }}
+    {{- $title := $card.title | default .name }}
+    {{- $own := slice }}{{ range first 3 $languages }}{{ $own = $own | append (index $colors .name | default "#8b949e") }}{{ end }}
+    {{- $cover := partial "cover.html" (dict "name" .name "cover" $card.cover "colors" $own) }}
+    <li class="project-card" data-name="{{ .name }}" data-title="{{ $title }}" data-pin="{{ $card.pin }}" data-date="{{ .pushed_at }}" data-stars="{{ .stargazers_count | default 0 }}" data-language="{{ $entry.section }}">
+      <div class="shot">
+        {{- with $card.picture }}{{ partial "photo.html" (dict
+          "src" (printf "images/%s" .) "alt" $card.alt "widths" (slice 340 420 560 740 900 1110) "ratio" 0.5625
+          "sizes" "(min-width: 1208px) 371px, (min-width: 768px) 50vw, calc(100vw - 40px)" "format" (cond (strings.HasSuffix . ".jpg") "jpg q88" "webp q90")
+          "attributes" (cond (lt $i 3) dict (dict "loading" "lazy"))) }}
+        {{- else }}
+        {{- $cover }}
+        {{- end }}</div>
+      <div class="title"><h2><a class="open" href="/projects/#{{ .name }}">{{ $title }}</a></h2>{{ with $demo }} <a class="badge" href="{{ . }}" aria-label="Live demo of {{ $title }}">Live demo</a>{{ end }}</div>
+      {{- with $card.text | default .description }}<p>{{ . }}</p>{{ end }}
       {{- with $languages }}
       <div class="languages">
         <div class="bar" aria-hidden="true">{{ range . }}<span style="width: {{ printf "%.1f" .share }}%; background: {{ index $colors .name | default "#8b949e" }}"></span>{{ end }}</div>
-        <p class="small">{{ range $i, $l := first 3 . }}{{ if $i }}, {{ end }}{{ $l.name }} {{ printf "%.0f" $l.share }}%{{ end }}</p>
+        <p class="small">{{ range $i, $l := first 3 . }}{{ if $i }}, {{ end }}{{ $l.name }}{{ if gt (len $languages) 1 }} {{ printf "%.0f" $l.share }}%{{ end }}{{ end }}</p>
       </div>
       {{- end }}
-      <p class="small">Updated {{ time.Format "2 January 2006" .pushed_at }}{{ with .stargazers_count }}, {{ . }} {{ cond (eq . 1) "star" "stars" }}{{ end }}</p>
-      <p class="actions"><a href="{{ .html_url }}">Code</a></p>
+      {{- with .pushed_at }}<p class="small">Updated {{ time.Format "2 January 2006" . }}{{ with $entry.project.stargazers_count }}, {{ . }} {{ cond (eq . 1) "star" "stars" }}{{ end }}</p>{{ end }}
+      {{- $popups = $popups | append (partial "details.html" (dict "project" . "card" $card "demo" $demo "title" $title "cover" $cover "page" $)) }}
     </li>
     {{- end }}
     {{- end }}
   </ul>
+  {{- range $popups }}
+  {{ . }}
+  {{- end }}
 </div>
+<noscript><style>.details:target { display: block; position: static; }</style></noscript>
 {{- $script := resources.Get "js/projects.js" | minify | fingerprint }}
 <script defer src="{{ $script.RelPermalink }}" integrity="{{ $script.Data.Integrity }}"></script>
 {{- end }}

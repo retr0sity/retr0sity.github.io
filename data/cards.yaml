@@ -1,0 +1,204 @@
+# What the Projects page shows for each project, by the name of its repository. Everything is optional: a project without
+# an entry gets its name and description from GitHub, and a pattern in the colours of its languages.
+#   pin:      place among the projects that come first; the others follow, last updated first
+#   title:    name in plain words            text: one or two sentences
+#   picture:  file in assets/images/         alt:  what the picture shows
+#   cover:    drawing in layouts/_partials/covers/, for projects that have nothing to photograph
+#   demo:     a demo that GitHub does not know about
+#   links:    other addresses for the pop-up, before the one of the code
+#   facts:    short facts for the pop-up       more: the text of the pop-up
+#   section:  where the buttons above the projects put it, if not under the language that GitHub counts the most of.
+#             GitHub also counts the demo website and the tests
+#   private:  true for a project that is not public on GitHub, which then needs its language
+
+speak2sheet:
+  pin: 1
+  title: Speak2Sheet
+  text: Say a student's name and grade, and it fills in the right cell. My bachelor thesis, in Greek and English.
+  picture: projects/speak2sheet.png
+  alt: Speak2Sheet waiting for the grade of a student
+  links:
+    - { name: Download, url: "https://github.com/retr0sity/speak2sheet/releases/latest" }
+  facts:
+    - My part: All of it, as my bachelor thesis
+    - Made with: Unity, C#, offline speech recognition
+    - Runs on: Windows, Linux and the browser
+  more: |
+    Copying grades from paper into a spreadsheet is slow, and one slip puts a grade in the wrong row. Here you say "Miller seven", hear a short sound, and never look up from the paper.
+
+    **The hardest part was latency against accuracy.** The speech is recognised on the computer itself, so that no student data leaves it. A larger model makes fewer mistakes, but takes longer for every sentence, and if the answer comes too late, typing is faster. For my thesis I chose a small version of Whisper.
+
+    **What was wrong with that:** it got 38% of the words wrong in my test with 40 Greek recordings. When a better small model came out in December 2026, I ran both through the same recordings and switched.
+
+    <dl class="bars"><div><dt>Before</dt><dd style="--value: 100%">38.0%</dd></div><div><dt>Now</dt><dd style="--value: 23.4%">8.9%</dd></div></dl>
+    <p class="small">Wrong words in Greek, in sentences read aloud and not in real grading. <a href="https://github.com/retr0sity/speak2sheet#choice-of-speech-model">How I measured it</a></p>
+manjo:
+  pin: 2
+  title: Manjo
+  text: A Danish party game for iPhone and Android. I'm its technical co-founder and lead the development.
+  picture: projects/manjo.jpg
+  alt: Three screens of Manjo
+  language: C#
+  private: true
+  links:
+    - { name: Website, url: "https://manjoapp.dk/" }
+    - { name: Google Play, url: "https://play.google.com/store/apps/details?id=com.vectraplay.manjo" }
+    - { name: App Store, url: "https://apps.apple.com/dk/app/manjo/id6575389192" }
+  facts:
+    - My part: Technical co-founder
+    - Made with: Unity, C#
+    - Runs on: iPhone and Android
+  more: |
+    Gather your friends, put the phones in the middle and play.
+
+    As technical co-founder I lead the development: new features, stability, and the releases for both kinds of phone. The code is not public.
+projectargos:
+  pin: 3
+  title: A Feather's Weight
+  text: The prototype of a hand-drawn game about being a young adult in Greece, made by a small team.
+  picture: feathers-weight.jpg
+  alt: The title screen of A Feather's Weight, drawn by hand
+  links:
+    - { name: Play the demo, url: "https://svelto-hotza.itch.io/a-feathers-weight-demo" }
+  facts:
+    - My part: Programming, level structure, sound
+    - Team: Small, with three programmers
+    - Made with: Unity, C#
+    - State: Prototype, development paused
+  more: |
+    You explore pieces of art history and everyday struggles, and follow a stork towards a mysterious painting. The art is drawn by hand.
+
+    I was one of three programmers, and wrote the largest share of the code:
+
+    - **Gameplay programming:** the systems that make the drawn world react to the player
+    - **Level structure:** the basic layout of the levels, also called a blockout
+    - **Sound engineering**
+    - **Prefabs:** building blocks that are made once and can be placed anywhere
+    - **Code review** for the other programmers
+malloc-debug:
+  pin: 4
+  text: Changes a running Windows program from the inside, to find the memory it never gives back.
+  picture: projects/malloc-debug.png
+  alt: The calls of a program, led through malloc-debug on their way to Windows
+  facts:
+    - Made with: C, the Windows API
+    - Made for: Learning reverse engineering
+  more: |
+    A program that asks for memory and never gives it back has a memory leak. malloc-debug finds those leaks without changing the program's file.
+
+    Every Windows program keeps a table with the addresses of the functions it borrows, the Import Address Table. malloc-debug finds that table in the running program and puts in the addresses of its own functions. From then on, every call passes through it and is written down.
+
+    **The hard part was the special cases.** Another DLL can have its own function called `free`, which has to stay as it is. And `realloc` with a size of 0 works like `free` on Windows.
+
+    It is a project to learn from. For real work, use an established tool such as Dr. Memory.
+brainf.ck-cpu:
+  pin: 5
+  section: Other
+  title: Brainf*ck CPU
+  text: A processor without a clock, for a language with only eight commands. Designed with three others.
+  picture: projects/brainf.ck-cpu.png
+  alt: The processor carrying out one instruction
+  facts:
+    - My part: Designed with three others
+    - Made with: ACT and ActSim
+    - State: Runs in a simulator, not as a chip
+  more: |
+    Brainf*ck is almost useless for writing real programs, but small enough to build a whole processor around.
+
+    In most processors a clock ticks, and all parts move on together. This one has none: the memory sends an instruction, waits for an answer, and only then sends the next. That is called asynchronous design.
+
+    **What went wrong:** when a loop repeats, the memory walks back to its opening bracket. Our first version stopped at the nearest one, so a loop inside a loop never ended. Now it counts the brackets on the way.
+firefighters-simulation:
+  pin: 6
+  title: Forest fire simulation
+  text: Helicopters look for fires and trucks put them out. Nobody plans it, each one only follows a few rules.
+  picture: projects/firefighters-simulation.png
+  alt: Trees, helicopters and trucks around a few fires, seen from above
+  facts:
+    - Made with: NetLogo, and JavaScript for the browser
+  more: |
+    Helicopters fly around until one sees a fire and marks it. The nearest free truck drives there, around the trees, and goes back for water when its tank is empty. There is no plan for the whole forest.
+
+    **What surprised me:** how close the trees stand matters more than the crew. In a dense forest the fire always finds a next tree. With gaps everywhere, the same fire goes out by itself.
+bombard-ant:
+  section: Python
+  title: Bombard-Ant
+  text: Where should three bombs fall to hit the most ants? A genetic algorithm finds out by trial and error.
+  picture: projects/bombard-ant.png
+  alt: Ant nests on a map, with the reach of the bombs around them
+  facts:
+    - Made with: Python, and JavaScript for the browser
+  more: |
+    A genetic algorithm works a bit like evolution. It starts with 50 random plans, mixes the better ones, and changes a few at random. It never learns where the nests are, only how many ants each plan hits.
+
+    **The balance is the interesting part.** With the normal settings the best plan hits about 43% of the ants. Without random changes it gets stuck at about 39%, and with too many, good plans break up before they can spread.
+cipher-master:
+  section: Python
+  title: Cipher Master
+  text: Six classical ciphers, from Caesar to the one-time pad. Point at a letter to see how it was calculated.
+  picture: projects/cipher-master.png
+  alt: A message with its encrypted letters below
+  facts:
+    - Made with: Python, and JavaScript for the browser
+  more: |
+    Caesar, Vigenère, Affine, Hill, substitution and the one-time pad. I first wrote it as a program for the command line. The version in the browser shows the calculation behind every letter.
+
+    Five of them can be broken quickly by a computer. The one-time pad can't, as long as the key is random and used only once. The hard part is getting that key to the other person in secret.
+gas-station-maps:
+  title: Gas station maps
+  text: Gas stations around Larissa with their prices, on a map. Behind it is an API with accounts and a database.
+  picture: projects/gas-station-maps.png
+  alt: A map of central Greece with fuel prices
+  facts:
+    - Made with: PHP, Slim, MySQL, JavaScript
+  more: |
+    I made this to learn how to build a REST API: the part behind a website that hands out and changes its data. Station owners can sign in and change their prices, and customers can order fuel.
+
+    The demo in the browser uses practice data, and the prices are old. Its texts are in Greek.
+maria-karra:
+  title: Website for Maria Karra
+  text: The portfolio of a contemporary artist, with her exhibitions and publications. I built it as a gift.
+  picture: projects/maria-karra.jpg
+  alt: The first page of the website, with one of the artist's works
+  demo: https://biremestudios.com/mariakarra/index.html
+  facts:
+    - Made with: HTML, Bootstrap, JavaScript, EJS
+  more: |
+    Maria Karra works between fine art, game design and research. The website shows her exhibitions and publications, and switches between them without loading a new page.
+mini_wget_c:
+  text: Downloads files over HTTP with nothing but sockets, to learn what a library normally hides.
+  cover: http
+  facts:
+    - Made with: C, POSIX sockets
+    - Runs on: Linux
+  more: |
+    It looks up the address of a server, opens a connection, writes the request by hand and reads the answer piece by piece. It also follows redirects, when a page has moved.
+
+    It grew out of an introductory networking exercise, and it is not a replacement for the real Wget: it doesn't know HTTPS or IPv6, for example.
+matrix_operations:
+  text: Adds, subtracts and multiplies matrices without any library, and calculates their tensor product.
+  cover: matrix
+  facts:
+    - Made with: Python
+  more: |
+    A small module to use in other programs, with a menu to try it by hand. The picture shows the tensor product: every number of the first matrix is multiplied by the whole second one.
+actsim-doodles:
+  section: Other
+  text: First steps in designing circuits without a clock, from single logic gates upwards.
+  cover: gates
+  facts:
+    - My part: A course exercise with two others
+    - Made with: ACT and ActSim
+  more: |
+    Inverters, NAND and NOR gates, and the C-element, each with a test that tries all its inputs. A C-element changes its output only once both of its inputs agree. Circuits without a clock use it to wait for each other.
+
+    What I learned here went into the Brainf*ck CPU.
+retr0sity_dots:
+  text: My Linux desktop, ready to install on five distributions.
+  cover: windows
+  facts:
+    - Made with: Hyprland, Waybar, kitty, zsh
+  more: |
+    The settings of the desktop I use every day: two windows side by side, shortcuts as in Vim, and nothing that isn't needed. It is made for programming, looking after servers and CTFs.
+
+    Each distribution has its own script. Arch, EndeavourOS and Garuda work fully. On Manjaro, Fedora and openSUSE, some package names may need a change.

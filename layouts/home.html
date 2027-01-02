@@ -29,7 +29,7 @@
 
   <article class="feature">
     <div class="text">
-      <h3>Speak2Sheet</h3>
+      <h3><a href="/projects/#speak2sheet">Speak2Sheet</a></h3>
       <p>Entering exam grades is slow and easy to get wrong. With Speak2Sheet you say a student's name and grade while looking at the paper, and it fills in the right cell. It understands Greek and English, and works without the internet.</p>
       <p>It was my bachelor thesis. I have since replaced its speech model, which brought the errors in Greek down to a quarter.</p>
       <dl class="bars">
@@ -61,7 +61,7 @@
           "data-night" (resources.Get "images/feathers-weight-night.webp").RelPermalink
           "data-blank" (resources.Get "images/feathers-weight-blank.webp").RelPermalink
           "data-map" (resources.Get "images/feathers-weight-map.webp").RelPermalink)) }}</div>
-      <h3>A Feather's Weight</h3>
+      <h3><a href="/projects/#projectargos">A Feather's Weight</a></h3>
       <p>A hand-drawn game about being a young adult in Greece, made by a small team. I was one of its three programmers.</p>
       <p class="actions"><a href="https://svelto-hotza.itch.io/a-feathers-weight-demo">Play the demo</a> <a href="https://github.com/retr0sity/projectargos">Code</a></p>
     </article>
@@ -75,7 +75,7 @@
           "attributes" (dict "loading" "lazy")) }}
         {{- end }}
       </div>
-      <h3>Manjo</h3>
+      <h3><a href="/projects/#manjo">Manjo</a></h3>
       <p>A Danish party game for iPhone and Android, made in Unity. Gather your friends, put the phones in the middle and play.</p>
       <p>As technical co-founder I lead the development: new features, stability, and the releases for both kinds of phone.</p>
       <p class="actions"><a href="https://apps.apple.com/dk/app/manjo/id6575389192">App Store</a> <a href="https://play.google.com/store/apps/details?id=com.vectraplay.manjo">Google Play</a></p>
@@ -89,7 +89,8 @@
     <li><a href="https://github.com/retr0sity/mini_wget_c"><b>mini_wget_c</b> <span>Downloads files over HTTP with nothing but sockets, to learn what a library normally hides.</span> <i>C, Linux</i></a></li>
     <li><a href="https://github.com/retr0sity/retr0sity_dots"><b>retr0sity_dots</b> <span>My Linux desktop, ready to install on five distributions.</span> <i>Hyprland</i></a></li>
   </ul>
-  <p><a class="button quiet" href="/projects/">All {{ len hugo.Data.projects }} projects</a></p>
+  {{- $count := len hugo.Data.projects }}{{ range hugo.Data.cards }}{{ if .private }}{{ $count = add $count 1 }}{{ end }}{{ end }}
+  <p><a class="button quiet" href="/projects/">All {{ $count }} projects</a></p>
 </section>
 
 <section class="path">

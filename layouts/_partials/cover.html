@@ -1,0 +1,12 @@
+{{- /* A drawing for a project without a picture. cover: a file in covers/, or nothing for a pattern of squares that depends
+       on the name of the project. colors: those of its languages */ -}}
+<svg class="cover" viewBox="0 0 320 180" aria-hidden="true" font-family="ui-monospace, Consolas, Menlo, monospace">
+{{- with .cover }}{{ partial (printf "covers/%s.html" .) $ }}{{ else }}
+{{- $digits := split (printf "%s%s%s" (sha256 .name) (sha256 (printf "%s 2" .name)) (sha256 (printf "%s 3" .name))) "" }}{{ $colors := .colors | default (slice "#8f6ae0") }}
+{{- range $y := seq 0 8 }}{{ range $x := seq 0 15 }}
+{{- $n := int (printf "0x%s" (index $digits (add (mul $y 16) $x))) }}
+{{- if gt $n 4 }}<rect x="{{ add (mul $x 20) 2 }}" y="{{ add (mul $y 20) 2 }}" width="16" height="16" rx="3" fill="{{ index $colors (mod $n (len $colors)) }}" opacity="{{ div $n 16.0 }}"/>{{ end }}
+{{- end }}{{ end }}
+{{- end }}
+</svg>
+{{- "" -}}
