@@ -29,8 +29,8 @@ test('filters by main language', async ({ page }) => {
   expect((await names(page)).length).toBe(projects.length + 1);
 });
 
-test('every project is in the section of its own language, not in the one of its website or tests', async ({ page }) => {
-  for (const [language, expected] of [['ActSim', ['actsim-doodles', 'brainf.ck-cpu']], ['Python', ['bombard-ant', 'cipher-master', 'matrix_operations']], ['C', ['malloc-debug', 'mini_wget_c']], ['NetLogo', ['firefighters-simulation']], ['Shell', ['retr0sity_dots']]]) {
+test('every project is in one section, and not in the one of its demo website or tests', async ({ page }) => {
+  for (const [language, expected] of [['Other', ['actsim-doodles', 'brainf.ck-cpu']], ['Python', ['bombard-ant', 'cipher-master', 'matrix_operations']], ['C', ['malloc-debug', 'mini_wget_c']], ['NetLogo', ['firefighters-simulation']], ['Shell', ['retr0sity_dots']]]) {
     await page.getByRole('button', { name: language, exact: true }).click();
     expect((await names(page)).sort(), language).toEqual(expected);
   }
@@ -44,6 +44,14 @@ test('every project is in the section of its own language, not in the one of its
     shown += count;
   }
   expect(shown).toBe(projects.length + 1);
+});
+
+test('the cards show the percentages from GitHub, also in another section', async ({ page }) => {
+  for (const { name, languages } of projects) {
+    const total = Object.values(languages).reduce((a, b) => a + b, 0);
+    const [first, size] = Object.entries(languages).sort((a, b) => b[1] - a[1])[0];
+    await expect(page.locator(`.project-card[data-name="${name}"] .languages .small`), name).toContainText(`${first} ${Math.round(size / total * 100)}%`);
+  }
 });
 
 test('sorts by name', async ({ page }) => {
