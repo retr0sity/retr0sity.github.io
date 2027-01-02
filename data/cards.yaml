@@ -75,6 +75,8 @@ projectargos:
     - **Sound engineering**
     - **Prefabs:** building blocks that are made once and can be placed anywhere
     - **Code review** for the other programmers
+
+    **My biggest step:** until the end of March 2026, the new version had places to explore but no goal. In one night and the day after, I built the quests, a countdown to a bad ending, and the final boss. The texts and steps of a quest can be changed in the Unity editor, without touching the code.
 malloc-debug:
   pin: 4
   text: Changes a running Windows program from the inside, to find the memory it never gives back.
@@ -114,6 +116,7 @@ firefighters-simulation:
   text: Helicopters look for fires and trucks put them out. Nobody plans it, each one only follows a few rules.
   picture: projects/firefighters-simulation.png
   alt: Trees, helicopters and trucks around a few fires, seen from above
+  section: Other
   facts:
     - Made with: NetLogo, and JavaScript for the browser
   more: |
