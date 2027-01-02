@@ -7,9 +7,9 @@
 #   demo:     a demo that GitHub does not know about
 #   links:    other addresses for the pop-up, before the one of the code
 #   facts:    short facts for the pop-up       more: the text of the pop-up
-#   language: what the project itself is written in. Without it, the numbers from GitHub are shown, which also count
-#             the demo website and the tests, and don't know ActSim at all
-#   private:  true for a project that is not public on GitHub
+#   section:  where the buttons above the projects put it, if not under the language that GitHub counts the most of.
+#             GitHub also counts the demo website and the tests
+#   private:  true for a project that is not public on GitHub, which then needs its language
 
 speak2sheet:
   pin: 1
@@ -77,7 +77,6 @@ projectargos:
     - **Code review** for the other programmers
 malloc-debug:
   pin: 4
-  language: C
   text: Changes a running Windows program from the inside, to find the memory it never gives back.
   picture: projects/malloc-debug.png
   alt: The calls of a program, led through malloc-debug on their way to Windows
@@ -94,7 +93,7 @@ malloc-debug:
     It is a project to learn from. For real work, use an established tool such as Dr. Memory.
 brainf.ck-cpu:
   pin: 5
-  language: ActSim
+  section: Other
   title: Brainf*ck CPU
   text: A processor without a clock, for a language with only eight commands. Designed with three others.
   picture: projects/brainf.ck-cpu.png
@@ -111,7 +110,6 @@ brainf.ck-cpu:
     **What went wrong:** when a loop repeats, the memory walks back to its opening bracket. Our first version stopped at the nearest one, so a loop inside a loop never ended. Now it counts the brackets on the way.
 firefighters-simulation:
   pin: 6
-  language: NetLogo
   title: Forest fire simulation
   text: Helicopters look for fires and trucks put them out. Nobody plans it, each one only follows a few rules.
   picture: projects/firefighters-simulation.png
@@ -123,7 +121,7 @@ firefighters-simulation:
 
     **What surprised me:** how close the trees stand matters more than the crew. In a dense forest the fire always finds a next tree. With gaps everywhere, the same fire goes out by itself.
 bombard-ant:
-  language: Python
+  section: Python
   title: Bombard-Ant
   text: Where should three bombs fall to hit the most ants? A genetic algorithm finds out by trial and error.
   picture: projects/bombard-ant.png
@@ -135,7 +133,7 @@ bombard-ant:
 
     **The balance is the interesting part.** With the normal settings the best plan hits about 43% of the ants. Without random changes it gets stuck at about 39%, and with too many, good plans break up before they can spread.
 cipher-master:
-  language: Python
+  section: Python
   title: Cipher Master
   text: Six classical ciphers, from Caesar to the one-time pad. Point at a letter to see how it was calculated.
   picture: projects/cipher-master.png
@@ -168,7 +166,6 @@ maria-karra:
   more: |
     Maria Karra works between fine art, game design and research. The website shows her exhibitions and publications, and switches between them without loading a new page.
 mini_wget_c:
-  language: C
   text: Downloads files over HTTP with nothing but sockets, to learn what a library normally hides.
   cover: http
   facts:
@@ -179,7 +176,6 @@ mini_wget_c:
 
     It grew out of an introductory networking exercise, and it is not a replacement for the real Wget: it doesn't know HTTPS or IPv6, for example.
 matrix_operations:
-  language: Python
   text: Adds, subtracts and multiplies matrices without any library, and calculates their tensor product.
   cover: matrix
   facts:
@@ -187,7 +183,7 @@ matrix_operations:
   more: |
     A small module to use in other programs, with a menu to try it by hand. The picture shows the tensor product: every number of the first matrix is multiplied by the whole second one.
 actsim-doodles:
-  language: ActSim
+  section: Other
   text: First steps in designing circuits without a clock, from single logic gates upwards.
   cover: gates
   facts:
@@ -198,7 +194,6 @@ actsim-doodles:
 
     What I learned here went into the Brainf*ck CPU.
 retr0sity_dots:
-  language: Shell
   text: My Linux desktop, ready to install on five distributions.
   cover: windows
   facts:
