@@ -40,7 +40,7 @@
     {{- with .project }}
     {{- $title := $card.title | default .name }}
     {{- $own := slice }}{{ range first 3 $languages }}{{ $own = $own | append (index $colors .name | default "#8b949e") }}{{ end }}
-    {{- $cover := partial "cover.html" (dict "name" .name "cover" $card.cover "colors" $own) }}
+    {{- $cover := partial "drawing.html" (dict "name" .name "cover" $card.cover "colors" $own) }}
     <li class="project-card" data-name="{{ .name }}" data-title="{{ $title }}" data-pin="{{ $card.pin }}" data-date="{{ .pushed_at }}" data-stars="{{ .stargazers_count | default 0 }}" data-language="{{ $entry.section }}">
       <div class="shot">
         {{- with $card.picture }}{{ partial "photo.html" (dict

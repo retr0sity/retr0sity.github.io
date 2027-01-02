@@ -30,7 +30,7 @@ test('filters by main language', async ({ page }) => {
 });
 
 test('every project is in one section, and not in the one of its demo website or tests', async ({ page }) => {
-  for (const [language, expected] of [['Other', ['actsim-doodles', 'brainf.ck-cpu']], ['Python', ['bombard-ant', 'cipher-master', 'matrix_operations']], ['C', ['malloc-debug', 'mini_wget_c']], ['NetLogo', ['firefighters-simulation']], ['Shell', ['retr0sity_dots']]]) {
+  for (const [language, expected] of [['Other', ['actsim-doodles', 'brainf.ck-cpu', 'firefighters-simulation']], ['Python', ['bombard-ant', 'cipher-master', 'matrix_operations']], ['C', ['malloc-debug', 'mini_wget_c']], ['Shell', ['retr0sity_dots']]]) {
     await page.getByRole('button', { name: language, exact: true }).click();
     expect((await names(page)).sort(), language).toEqual(expected);
   }
