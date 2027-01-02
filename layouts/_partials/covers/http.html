@@ -1,0 +1,3 @@
+<g font-size="15"><text x="24" y="38" fill="#45e0d2">GET /index.html HTTP/1.1</text><text x="24" y="58" fill="#45e0d2">Host: example.com</text>
+<text x="24" y="92" fill="#ff8a65">HTTP/1.1 200 OK</text><text x="24" y="112" fill="#ff8a65">Content-Length: 1256</text></g>
+<g fill="#ff8a65">{{ range $y := seq 0 1 }}{{ range $x := seq 0 16 }}<rect x="{{ add 24 (mul $x 16) }}" y="{{ add 130 (mul $y 16) }}" width="12" height="12" rx="2" opacity="{{ cond (gt (add (mul $y 17) $x) 24) 0.18 (cond (modBool (add $x (mul $y 3)) 3) 0.9 0.6) }}"/>{{ end }}{{ end }}</g>
