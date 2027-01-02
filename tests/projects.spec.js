@@ -160,8 +160,10 @@ test('no ring around Close until the Tab key is used, also on the way back from 
   expect(await ring()).toEqual(['Close']);
 });
 
-test('the home page leads to the pop-ups', async ({ page }) => {
+test('the home page says how many projects there are, and leads to the pop-ups', async ({ page }) => {
+  const count = await page.locator('.project-card').count();
   await page.goto('/');
+  await expect(page.getByRole('link', { name: /^All \d+ projects$/ })).toHaveText(`All ${count} projects`);
   await page.getByRole('link', { name: "A Feather's Weight" }).click();
   await expect(page.getByRole('dialog', { name: "A Feather's Weight" })).toBeVisible();
 });

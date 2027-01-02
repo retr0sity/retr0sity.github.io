@@ -89,7 +89,8 @@
     <li><a href="https://github.com/retr0sity/mini_wget_c"><b>mini_wget_c</b> <span>Downloads files over HTTP with nothing but sockets, to learn what a library normally hides.</span> <i>C, Linux</i></a></li>
     <li><a href="https://github.com/retr0sity/retr0sity_dots"><b>retr0sity_dots</b> <span>My Linux desktop, ready to install on five distributions.</span> <i>Hyprland</i></a></li>
   </ul>
-  <p><a class="button quiet" href="/projects/">All {{ add (len hugo.Data.projects) (len (where hugo.Data.cards "private" true)) }} projects</a></p>
+  {{- $count := len hugo.Data.projects }}{{ range hugo.Data.cards }}{{ if .private }}{{ $count = add $count 1 }}{{ end }}{{ end }}
+  <p><a class="button quiet" href="/projects/">All {{ $count }} projects</a></p>
 </section>
 
 <section class="path">
