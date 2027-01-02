@@ -24,9 +24,13 @@ test('Speak2Sheet fills in three grades when it comes into view', async ({ page 
   await expect(box.locator('.graded')).toHaveCount(3);
   await expect(box.locator('.student')).toHaveText('Freja Nielsen');
   await expect(box.locator('.words')).toHaveText('');
-  // and once more when touched
+  // and once more when touched. It writes down every number, because a slow computer can miss the first one
+  await box.locator('.count').evaluate((e) => {
+    window.counts = [];
+    new MutationObserver(() => window.counts.push(e.textContent)).observe(e, { childList: true, characterData: true, subtree: true });
+  });
   await box.click();
-  await expect(box.locator('.count')).toHaveText('4 of 18 graded');
+  await expect.poll(() => page.evaluate(() => window.counts[0])).toBe('4 of 18 graded');
   expect(errors).toEqual([]);
 });
 

@@ -1,0 +1,30 @@
+{{- /* The pop-up of one project. Its address is /projects/#name.
+       project, card, demo, title: as in projects.html, picture: the picture or drawing in the card */ -}}
+{{- $links := slice }}
+{{- with .demo }}{{ $links = $links | append (dict "name" "Live demo" "url" .) }}{{ end }}
+{{- range .card.links }}{{ $links = $links | append . }}{{ end }}
+{{- with .project.html_url }}{{ $links = $links | append (dict "name" "Code on GitHub" "url" .) }}{{ end }}
+<dialog class="details" id="{{ .project.name }}" aria-labelledby="title-{{ .project.name }}" closedby="any">
+  <form method="dialog"><button class="close">Close</button></form>
+  <div class="page">
+    <header>
+      <div>
+        <h2 id="title-{{ .project.name }}">{{ .title }}</h2>
+        {{- with .card.text | default .project.description }}<p class="lead">{{ . }}</p>{{ end }}
+        <p class="actions">{{ range $i, $link := $links }}{{ if $i }} {{ end }}<a class="button{{ if $i }} quiet{{ end }}" href="{{ .url }}">{{ .name }}</a>{{ end }}</p>
+      </div>
+      {{ with .card.picture }}{{ partial "photo.html" (dict
+        "src" (printf "images/%s" .) "alt" $.card.alt "widths" (slice 340 480 640 820 1110) "ratio" 0.5625
+        "sizes" "(min-width: 860px) 410px, 100vw" "format" (cond (strings.HasSuffix . ".jpg") "jpg q88" "webp q90")
+        "attributes" (dict "loading" "lazy")) }}{{ else }}{{ .cover }}{{ end }}
+    </header>
+    {{- if or .card.more .card.facts }}
+    <div class="body">
+      <div class="text">{{ with .card.more }}{{ . | $.page.RenderString (dict "display" "block") }}{{ end }}</div>
+      {{- with .card.facts }}
+      <dl class="facts">{{ range . }}{{ range $name, $value := . }}<div><dt>{{ $name }}</dt><dd>{{ $value }}</dd></div>{{ end }}{{ end }}</dl>
+      {{- end }}
+    </div>
+    {{- end }}
+  </div>
+</dialog>

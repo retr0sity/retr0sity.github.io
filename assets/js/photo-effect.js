@@ -57,7 +57,17 @@
       canvas.setAttribute('aria-hidden', 'true');
       canvas.style.cssText = `position:absolute;left:${box.left - around.left - parent.clientLeft}px;top:${box.top - around.top - parent.clientTop}px;` +
         `width:${box.width}px;height:${box.height}px;max-width:none;margin:0;border-radius:0;pointer-events:none`;
-      return { width, height, density, piece, color, canvas, photo, context: canvas.getContext('2d'), columns, count, x, y, vx, vy, loose, frame: 0, time: 0 };
+      // What moves on the portrait is part of the photo, so that the loose pieces move too
+      const whole = img.life ? document.createElement('canvas') : null;
+      if (whole) { whole.width = width; whole.height = height; whole.getContext('2d').drawImage(photo, 0, 0); photo.width = width; }
+      const refresh = () => {
+        if (!whole) return;
+        paint.globalCompositeOperation = 'copy';
+        paint.drawImage(whole, 0, 0);
+        paint.globalCompositeOperation = 'source-atop';
+        if (img.life) paint.drawImage(img.life, 0, 0, width, height);
+      };
+      return { width, height, density, piece, color, canvas, photo, refresh, context: canvas.getContext('2d'), columns, count, x, y, vx, vy, loose, frame: 0, time: 0 };
     }
 
     // Loosens the pieces around the line from the last place of the mouse to the new one
@@ -83,6 +93,7 @@
       const s = scene, c = s.context;
       const steps = Math.min(4, Math.max(1, Math.round((now - s.time) / STEP)));
       s.time = now;
+      s.refresh();
       c.clearRect(0, 0, s.width, s.height);
       c.fillStyle = s.color;
 
